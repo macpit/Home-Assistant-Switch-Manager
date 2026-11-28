@@ -69,6 +69,17 @@ export class SwitchManagerDialog extends LitElement {
   }
 
   static styles = css`
+    /* HA's own dialogs animate in (ha-dialog wraps wa-dialog, which brings its
+       show/hide animation), so without this ours appeared in one frame and
+       felt out of place next to them. We cannot reuse HA's dialog here: its
+       dialog manager only shows a tag it has already loaded or can import
+       itself, and ha-dialog/ha-adaptive-dialog are not registered by the
+       automation route we load — ha-adaptive-dialog only arrived with HA
+       2026.11, below the 2026.6 this component still supports. */
+    :host {
+      --switch-manager-dialog-backdrop-duration: 120ms;
+      --switch-manager-dialog-surface-duration: 220ms;
+    }
     .backdrop {
       position: fixed;
       inset: 0;
@@ -77,8 +88,38 @@ export class SwitchManagerDialog extends LitElement {
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: dialog-backdrop-in
+        var(--switch-manager-dialog-backdrop-duration) ease both;
+    }
+    @keyframes dialog-backdrop-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes dialog-surface-in {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .backdrop,
+      .surface {
+        animation: none;
+      }
     }
     .surface {
+      /* Material's emphasized-decelerate easing, as HA's dialogs use */
+      animation: dialog-surface-in
+        var(--switch-manager-dialog-surface-duration)
+        cubic-bezier(0.05, 0.7, 0.1, 1) both;
       background: var(--card-background-color, #1c1c1c);
       color: var(--primary-text-color);
       border-radius: 12px;
