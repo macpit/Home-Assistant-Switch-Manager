@@ -32,6 +32,8 @@ export interface Route {
 export interface Panel {
   config: {
     version: string;
+    /** manifest.json's documentation URL, passed through by the panel config */
+    documentation?: string;
     _panel_custom: Record<string, unknown>;
   };
 }
@@ -106,6 +108,8 @@ export interface SwitchListItem {
   name: string;
   service: string;
   type: string;
+  /** "Enabled" / "Disabled" — the value the state column sorts and groups on */
+  state: string;
   actions: string;
 }
 

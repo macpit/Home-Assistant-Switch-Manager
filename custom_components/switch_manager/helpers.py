@@ -18,6 +18,9 @@ with open( os.path.join( COMPONENT_PATH, 'manifest.json') ) as f:
     MANIFEST = json.load(f)
     
 VERSION = MANIFEST['version']
+# Surfaced in the panel config so the frontend's help dialog can link to the
+# project without hardcoding the URL.
+DOCUMENTATION = MANIFEST['documentation']
 
 async def check_blueprints_folder_exists( hass ):
     dest_folder = pathlib.Path(hass.config.path(BLUEPRINTS_FOLDER, DOMAIN))

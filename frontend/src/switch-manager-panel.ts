@@ -22,6 +22,17 @@ const HA_COMPONENTS = [
   "ha-menu-button",
   "ha-switch",
   "ha-formfield",
+  // The index list is HA's own data table, so selection mode, the selection
+  // bar, search, sorting and the column settings are the ones users already
+  // know from the automation and scene lists. All three are registered by the
+  // same automation route we already load (ha-config-automation statically
+  // imports ha-automation-picker -> hass-tabs-subpage-data-table ->
+  // ha-data-table, and the picker imports the chips).
+  "hass-tabs-subpage-data-table",
+  "ha-data-table",
+  "ha-assist-chip",
+  "ha-dropdown",
+  "ha-dropdown-item",
 ];
 
 @customElement("switch-manager-panel")
@@ -119,6 +130,8 @@ export class SwitchManagerPanel extends LitElement {
   static styles = css`
     :host {
       display: block;
+      /* hass-tabs-subpage-data-table sizes itself from its parent */
+      height: 100%;
     }
     .loading {
       padding: 24px;

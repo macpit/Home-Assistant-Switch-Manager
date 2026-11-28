@@ -7,7 +7,7 @@ from .const import (
     PANEL_URL_PATH, 
     NAME
 )
-from .helpers import VERSION
+from .helpers import VERSION, DOCUMENTATION
 from homeassistant.core import HomeAssistant
 from homeassistant.components.frontend import async_register_built_in_panel, async_remove_panel
 from homeassistant.components.http import StaticPathConfig
@@ -40,7 +40,8 @@ async def async_setup_view(hass: HomeAssistant):
                 "module_url": f"{PANEL_URL}?{VERSION}",
                 "embed_iframe": False
             },
-            "version": VERSION
+            "version": VERSION,
+            "documentation": DOCUMENTATION
         },
     )
 
