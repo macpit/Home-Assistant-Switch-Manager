@@ -3,8 +3,8 @@ service: Zigbee2MQTT
 event_type: mqtt
 mqtt_topic_format: zigbee2mqtt/+/action
 buttons:
-  - x: 205
-    y: 97
+  - x: 16
+    y: 42
     width: 46
     height: 38
     actions:
@@ -20,8 +20,8 @@ buttons:
         conditions:
           - key: payload
             value: 1_long
-  - x: 262
-    y: 97
+  - x: 73
+    y: 42
     width: 46
     height: 38
     actions:
@@ -37,8 +37,8 @@ buttons:
         conditions:
           - key: payload
             value: 2_long
-  - x: 205
-    y: 137
+  - x: 16
+    y: 82
     width: 46
     height: 38
     actions:
@@ -54,8 +54,8 @@ buttons:
         conditions:
           - key: payload
             value: 3_long
-  - x: 262
-    y: 137
+  - x: 73
+    y: 82
     width: 46
     height: 38
     actions:
@@ -71,8 +71,8 @@ buttons:
         conditions:
           - key: payload
             value: 4_long
-  - x: 205
-    y: 176
+  - x: 16
+    y: 121
     width: 46
     height: 38
     actions:
@@ -88,8 +88,8 @@ buttons:
         conditions:
           - key: payload
             value: 5_long
-  - x: 262
-    y: 176
+  - x: 73
+    y: 121
     width: 46
     height: 38
     actions:
@@ -105,8 +105,8 @@ buttons:
         conditions:
           - key: payload
             value: 6_long
-  - x: 205
-    y: 215
+  - x: 16
+    y: 160
     width: 46
     height: 38
     actions:
@@ -122,8 +122,8 @@ buttons:
         conditions:
           - key: payload
             value: 7_long
-  - x: 262
-    y: 215
+  - x: 73
+    y: 160
     width: 46
     height: 38
     actions:
