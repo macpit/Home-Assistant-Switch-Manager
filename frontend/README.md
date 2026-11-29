@@ -39,6 +39,8 @@ cd frontend
 npm install
 npm run build      # production ES-module bundle
 npm run watch      # dev build with watch
+npm run typecheck  # TypeScript only
+npm test           # unit and component tests (vitest, jsdom)
 ```
 
 The built file is output to `../custom_components/switch_manager/assets/switch_manager_panel.js`

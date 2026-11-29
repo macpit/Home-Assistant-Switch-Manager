@@ -25,6 +25,11 @@ export class SwitchManagerDialogConfirm extends LitElement {
         .heading=${this._params.title || "Confirm"}
       >
         <div>${this._params.text || ""}</div>
+        ${this._params.items
+          ? html`<ul>
+              ${this._params.items.map((i: string) => html`<li>${i}</li>`)}
+            </ul>`
+          : ""}
         ${this._params.prompt
           ? html`<input
               id="prompt-input"

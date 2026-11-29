@@ -32,6 +32,7 @@ export interface Route {
 export interface Panel {
   config: {
     version: string;
+    documentation?: string;
     _panel_custom: Record<string, unknown>;
   };
 }
@@ -106,6 +107,8 @@ export interface SwitchListItem {
   name: string;
   service: string;
   type: string;
+  // "Enabled" / "Disabled", what the state column sorts and groups on
+  state: string;
   actions: string;
 }
 

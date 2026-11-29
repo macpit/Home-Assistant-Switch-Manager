@@ -22,6 +22,11 @@ const HA_COMPONENTS = [
   "ha-menu-button",
   "ha-switch",
   "ha-formfield",
+  // Switch list. The same automation route brings these: ha-automation-picker
+  // imports them statically.
+  "hass-tabs-subpage-data-table",
+  "ha-dropdown",
+  "ha-dropdown-item",
 ];
 
 @customElement("switch-manager-panel")
