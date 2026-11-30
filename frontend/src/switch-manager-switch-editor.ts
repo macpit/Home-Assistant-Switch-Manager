@@ -11,6 +11,7 @@ import type {
   BlueprintsResponse,
   SaveConfigResponse,
 } from "./types";
+import { t, type TranslationKey } from "./localize";
 import {
   SCRIPT_MODES,
   wsType,
@@ -25,6 +26,13 @@ import {
 import "./switch-manager-button-actions";
 import "./switch-manager-menu";
 import "./switch-manager-fab";
+
+const MODE_KEYS: Record<string, TranslationKey> = {
+  single: "editor.mode.single",
+  restart: "editor.mode.restart",
+  queued: "editor.mode.queued",
+  parallel: "editor.mode.parallel",
+};
 
 // MDI icon paths
 const mdiArrowLeft =
@@ -94,7 +102,9 @@ export class SwitchManagerSwitchEditor extends LitElement {
           .path=${mdiArrowLeft}
           @click=${this._backTapped}
         ></ha-icon-button>
-        <div class="main-title">Switch Manager - ${this.config?.name}</div>
+        <div class="main-title">
+          ${t("editor.title", { name: this.config?.name ?? "" })}
+        </div>
         <switch-manager-menu align="left">
           <div
             class="menu-item"
@@ -102,15 +112,15 @@ export class SwitchManagerSwitchEditor extends LitElement {
             @click=${() => this._showIdentifierAutoDiscoveryDialog()}
           >
             <ha-svg-icon .path=${mdiIdentifier}></ha-svg-icon>
-            Identifier
+            ${t("editor.identifier")}
           </div>
           <div class="menu-item" @click=${() => this._showRenameDialog()}>
             <ha-svg-icon .path=${mdiRename}></ha-svg-icon>
-            Rename
+            ${t("editor.rename")}
           </div>
           <div class="menu-item" @click=${this._rotate}>
             <ha-svg-icon .path=${mdiRotate}></ha-svg-icon>
-            Rotate
+            ${t("editor.rotate")}
           </div>
           <div
             class="menu-item"
@@ -118,7 +128,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
             @click=${this._showVariablesEditorDialog}
           >
             <ha-svg-icon .path=${mdiVariables}></ha-svg-icon>
-            Variables
+            ${t("editor.variables")}
           </div>
           <div
             class="menu-item"
@@ -126,7 +136,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
             @click=${this._showCopyFromDialog}
           >
             <ha-svg-icon .path=${mdiCopy}></ha-svg-icon>
-            Copy From
+            ${t("editor.copy_from")}
           </div>
           <div
             class="menu-item"
@@ -134,7 +144,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
             @click=${this._toggleEnabled}
           >
             <ha-svg-icon .path=${"M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4M9,9V15H15V9"}></ha-svg-icon>
-            ${this.config?.enabled ? "Disable" : "Enable"}
+            ${t(this.config?.enabled ? "common.disable" : "common.enable")}
           </div>
           <div class="menu-divider"></div>
           <div
@@ -143,7 +153,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
             @click=${this._toggleDebug}
           >
             <ha-svg-icon .path=${"M14,12H10V10H14M14,16H10V14H14M20,8H17.19C16.74,7.22 16.12,6.55 15.37,6.04L17,4.41L15.59,3L13.42,5.17C12.96,5.06 12.5,5 12,5C11.5,5 11.04,5.06 10.59,5.17L8.41,3L7,4.41L8.62,6.04C7.88,6.55 7.26,7.22 6.81,8H4V10H6.09C6.04,10.33 6,10.66 6,11V12H4V14H6V15C6,15.34 6.04,15.67 6.09,16H4V18H6.81C7.85,19.79 9.78,21 12,21C14.22,21 16.15,19.79 17.19,18H20V16H17.91C17.96,15.67 18,15.34 18,15V14H20V12H18V11C18,10.66 17.96,10.33 17.91,10H20V8Z"}></ha-svg-icon>
-            Debug
+            ${t("editor.debug")}
           </div>
           <div class="menu-divider"></div>
           <div
@@ -152,7 +162,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
             @click=${this._deleteConfirm}
           >
             <ha-svg-icon .path=${mdiDelete}></ha-svg-icon>
-            Delete
+            ${t("common.delete")}
           </div>
         </switch-manager-menu>
       </div>
@@ -183,7 +193,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
                     <ha-alert alert-type="error">
                       ${this._errors}
                       ${this.config.is_mismatch
-                        ? html`<button slot="action" class="alert-action" @click=${this._fixMismatch}>Fix</button>`
+                        ? html`<button slot="action" class="alert-action" @click=${this._fixMismatch}>${t("editor.fix")}</button>`
                         : ""}
                     </ha-alert>
                   `
@@ -191,8 +201,8 @@ export class SwitchManagerSwitchEditor extends LitElement {
               ${this.config && !this.config.enabled
                 ? html`
                     <ha-alert alert-type="info">
-                      Switch is disabled
-                      <button slot="action" class="alert-action" @click=${this._toggleEnabled}>Enable</button>
+                      ${t("editor.disabled_alert")}
+                      <button slot="action" class="alert-action" @click=${this._toggleEnabled}>${t("common.enable")}</button>
                     </ha-alert>
                   `
                 : ""}
@@ -200,17 +210,17 @@ export class SwitchManagerSwitchEditor extends LitElement {
                 <div id="sequence-container">
                   <div class="header">
                     <h2 id="sequence-heading" class="name">
-                      Sequence
+                      ${t("editor.sequence")}
                       <ha-selector-select
                         id="mode-selector"
                         .hass=${this.hass}
                         .value=${this.config?.buttons[this.button_index]?.actions[this.action_index]?.mode}
-                        label="Mode"
+                        label=${t("editor.mode.label")}
                         .selector=${{
                           select: {
                             mode: "dropdown",
                             options: SCRIPT_MODES.map((m) => ({
-                              label: m.charAt(0).toUpperCase() + m.slice(1),
+                              label: t(MODE_KEYS[m]),
                               value: m,
                             })),
                           },
@@ -221,8 +231,10 @@ export class SwitchManagerSwitchEditor extends LitElement {
                         ? html`
                             <span id="loop-options">
                               <ha-formfield
-                                label="Repeat until ${this._releaseTitle()}"
-                                title="Run the sequence again and again until the release event of this button arrives. The variable repeat_count (0, 1, 2, …) counts the runs."
+                                label=${t("editor.repeat_until", {
+                                  action: this._releaseTitle(),
+                                })}
+                                title=${t("editor.repeat_until_hint")}
                               >
                                 <ha-switch
                                   .checked=${!!this._currentAction()?.loop}
@@ -231,7 +243,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
                               </ha-formfield>
                               ${this._currentAction()?.loop
                                 ? html`<label id="loop-interval">
-                                    <span>Interval (ms)</span>
+                                    <span>${t("editor.loop_interval")}</span>
                                     <input
                                       type="number"
                                       min="50"
@@ -252,7 +264,11 @@ export class SwitchManagerSwitchEditor extends LitElement {
                           ? "M21 13.1C20.9 13.1 20.7 13.2 20.6 13.3L19.6 14.3L21.7 16.4L22.7 15.4C22.9 15.2 22.9 14.8 22.7 14.6L21.4 13.3C21.3 13.2 21.2 13.1 21 13.1M19.1 14.9L13 20.9V23H15.1L21.2 16.9L19.1 14.9M21 3H13V9H21V3M19 7H15V5H19V7M13 18.06V11H21V11.1C20.24 11.1 19.57 11.5 19.19 11.89L18.07 13H15V16.07L13 18.06M11 3H3V13H11V3M9 11H5V5H9V11M11 20.06V15H3V21H11V20.06M9 19H5V17H9V19Z"
                           : "M8,12H16V14H8V12M10,20H6V4H13V9H18V12.1L20,10.1V8L14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H10V20M8,18H12.1L13,17.1V16H8V18M20.2,13C20.3,13 20.5,13.1 20.6,13.2L21.9,14.5C22.1,14.7 22.1,15.1 21.9,15.3L20.9,16.3L18.8,14.2L19.8,13.2C19.9,13.1 20,13 20.2,13M20.2,16.9L14.1,23H12V20.9L18.1,14.8L20.2,16.9Z"
                         }></ha-svg-icon>
-                        ${this._is_yaml ? "Visual Editor" : "Yaml Editor"}
+                        ${t(
+                          this._is_yaml
+                            ? "editor.visual_editor"
+                            : "editor.yaml_editor"
+                        )}
                       </div>
                     </switch-manager-menu>
                   </div>
@@ -279,7 +295,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
           ${hasError ? nothing : html`
             <div class="fab-container">
               <switch-manager-fab
-                label="Save"
+                label=${t("common.save")}
                 .path=${mdiSave}
                 collapse
                 @click=${this._save}
@@ -382,7 +398,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
             this.button_actions.flash(msg.action);
           }
           if (this.blueprint?.buttons?.length === 1) {
-            showToast(this, "Button Pressed");
+            showToast(this, t("toast.button_pressed"));
             return;
           }
           const rect = this.svg?.querySelector(`[index="${msg.button}"]`);
@@ -530,7 +546,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
           navigate(navigateTo(`edit/${res.config_id}`));
           this._monitor();
         }
-        showToast(this, "Switch Saved");
+        showToast(this, t("toast.saved"));
       })
       .catch((err) => {
         showToast(this, err.message);
@@ -582,7 +598,10 @@ export class SwitchManagerSwitchEditor extends LitElement {
 
   private _toggleDebug() {
     this._debug = !this._debug;
-    showToast(this, `Debug ${this._debug ? "Enabled. View dev console" : "Disabled"}`);
+    showToast(
+      this,
+      t(this._debug ? "toast.debug_enabled" : "toast.debug_disabled")
+    );
   }
 
   private _toggleYaml() {
@@ -607,8 +626,11 @@ export class SwitchManagerSwitchEditor extends LitElement {
 
   private _releaseTitle(): string {
     const idx = this._currentBlueprintAction()?.release_index;
-    if (idx === undefined || idx === null) return "release";
-    return this.blueprint?.buttons[this.button_index]?.actions[idx]?.title ?? "release";
+    const fallback = t("editor.release");
+    if (idx === undefined || idx === null) return fallback;
+    const title =
+      this.blueprint?.buttons[this.button_index]?.actions[idx]?.title;
+    return title ? t.action(title) : fallback;
   }
 
   private _loopChanged(e: Event) {
@@ -673,7 +695,7 @@ export class SwitchManagerSwitchEditor extends LitElement {
         this.button_index = 0;
         this.action_index = 0;
         this._setConfig(res.config);
-        showToast(this, "Mismatch Fixed");
+        showToast(this, t("toast.mismatch_fixed"));
       })
       .catch((err) => {
         this._errors = err.message;
@@ -688,10 +710,10 @@ export class SwitchManagerSwitchEditor extends LitElement {
       "switch-manager-dialog-confirm",
       () => import("./dialogs/confirm"),
       {
-        title: "Delete switch?",
-        text: `${this.config?.name} will be permanently deleted.`,
-        confirmText: "Delete",
-        dismissText: "Cancel",
+        title: t("list.delete_one.title"),
+        text: t("list.delete_one.text", { name: this.config?.name ?? "" }),
+        confirmText: t("common.delete"),
+        dismissText: t("common.cancel"),
         confirm: () => {
           this.hass
             .callWS({ type: wsType("config/delete"), config_id: this.config!.id!.toString() })

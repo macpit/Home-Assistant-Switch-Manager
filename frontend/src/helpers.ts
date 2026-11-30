@@ -1,3 +1,4 @@
+import { t } from "./localize";
 import { Blueprint, SwitchConfig } from "./types";
 
 export const DOMAIN = "switch_manager";
@@ -24,7 +25,7 @@ export function navigate(path: string): void {
 export function createEmptyConfig(blueprint: Blueprint): SwitchConfig {
   const config: SwitchConfig = {
     id: null,
-    name: "New Switch",
+    name: t("common.new_switch"),
     enabled: true,
     identifier: "",
     blueprint: blueprint,

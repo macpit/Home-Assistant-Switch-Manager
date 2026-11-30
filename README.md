@@ -235,6 +235,18 @@ choose:
 
 Furthermore, you could also test which button was last pressed as to determine which lights to dim via the dial.
 
+## Translations
+
+The panel speaks **English** and **Italian**. It follows the language set in your Home Assistant profile, and falls back to English for any other language.
+
+Every string lives where Home Assistant keeps an integration's translations: `custom_components/switch_manager/translations/<language>.json`. The panel's own strings are under the `config_panel` key, which Home Assistant serves to the frontend on request; the repair issue the integration raises when a switch and its blueprint no longer match is under `issues`. `en.json` is the complete one, and hassfest validates it in CI. English is compiled into the bundle as well, as what the panel shows while the strings are on their way and what it falls back to if they never arrive.
+
+**Adding a language takes one file.** Copy `en.json` to your language code — `de.json`, say — translate the values and leave the keys alone. There is nothing to rebuild: Home Assistant reads the file and hands it to the panel, so a restart is enough. Changing an *English* string does need `npm install && npm run build` in `frontend/` and the rebuilt `custom_components/switch_manager/assets/switch_manager_panel.js` committed with it, because that is the copy the panel starts from.
+
+A key you leave out falls back to English, so a partial translation is fine. Keys ending in `_one` / `_other` are the plural forms of one sentence, chosen by the language's own [CLDR category](https://cldr.unicode.org/index/cldr-spec/plural-rules): a language with more forms than English adds its `_few` / `_many` keys and nothing else. The `{placeholders}` in a string have to survive the translation — Home Assistant drops a translated string whose placeholders do not match the English one, and quietly shows the English instead. `frontend/test/translations.test.ts` checks the files against all of that, and against the rules hassfest holds `en.json` to, so point its Italian checks at your language too.
+
+What a blueprint calls a button's actions — `press`, `hold (released)`, `both press 2x` — is blueprint data, not panel text, and templates match on it (`data.button_last_state[0].title == 'hold'`), so it is translated **for display only** and the stored value never changes. Each one is a key under `config_panel.action`, named by a slug of the English title: lower case, with every run of anything else an underscore, so `hold (released)` becomes `hold_released`. Since the [title naming convention](#title-naming-convention) is a closed set apart from the repeat count, that vocabulary plus two rules — the `both` / `either` prefix and the `Nx` count — covers it, and a title no language has a word for is shown exactly as the blueprint wrote it. English needs no entries at all, and a blueprint PR never waits on a translation.
+
 ## Blueprints
 
 Blueprints are the heart of this component, once a blueprint is defined for a switch then it can be reused for all switches for that specific service and type. All blueprints are yaml defined and needs to be placed inside the `config/blueprints/switch_manager` path eg `config/blueprints/switch_manager/philips-hue-tap.yaml`. For a more user friendly experience and for switches with multiple buttons then a png file should be placed with the same name (case sensitive) eg a philips-hue-tap.yaml blueprint image would be `config/blueprints/switch_manager/philips-hue-tap.png`.

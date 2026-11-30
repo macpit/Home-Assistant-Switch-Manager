@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import "../switch-manager-dialog";
 import { notifyDialogClosed } from "../helpers";
+import { t } from "../localize";
 
 @customElement("switch-manager-dialog-confirm")
 export class SwitchManagerDialogConfirm extends LitElement {
@@ -22,7 +23,7 @@ export class SwitchManagerDialogConfirm extends LitElement {
     return html`
       <switch-manager-dialog
         @closed=${this._dismiss}
-        .heading=${this._params.title || "Confirm"}
+        .heading=${this._params.title || t("dialog.confirm.title")}
       >
         <div>${this._params.text || ""}</div>
         ${this._params.items
@@ -39,14 +40,14 @@ export class SwitchManagerDialogConfirm extends LitElement {
             />`
           : ""}
         <button slot="actions" @click=${this._dismiss}>
-          ${this._params.dismissText || "Cancel"}
+          ${this._params.dismissText || t("common.cancel")}
         </button>
         <button
           slot="actions"
           @click=${this._confirm}
           class=${this._params.destructive ? "destructive" : ""}
         >
-          ${this._params.confirmText || "OK"}
+          ${this._params.confirmText || t("common.ok")}
         </button>
       </switch-manager-dialog>
     `;
