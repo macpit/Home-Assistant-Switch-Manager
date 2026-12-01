@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import "../switch-manager-dialog";
 import { notifyDialogClosed } from "../helpers";
+import { t } from "../localize";
 
 @customElement("switch-manager-dialog-rename-switch")
 export class SwitchManagerDialogRenameSwitch extends LitElement {
@@ -29,18 +30,23 @@ export class SwitchManagerDialogRenameSwitch extends LitElement {
   render() {
     if (!this._params) return html``;
     return html`
-      <switch-manager-dialog @closed=${this.closeDialog} heading="Rename Switch">
+      <switch-manager-dialog
+        @closed=${this.closeDialog}
+        heading=${t("dialog.rename.title")}
+      >
         <input
           class="text-input"
           type="text"
-          placeholder="Name"
+          placeholder=${t("common.name")}
           .value=${this._name}
           autofocus
           @input=${(e: InputEvent) =>
             (this._name = (e.target as HTMLInputElement).value)}
         />
-        <button slot="actions" @click=${this.closeDialog}>Cancel</button>
-        <button slot="actions" @click=${this._save}>Save</button>
+        <button slot="actions" @click=${this.closeDialog}>
+          ${t("common.cancel")}
+        </button>
+        <button slot="actions" @click=${this._save}>${t("common.save")}</button>
       </switch-manager-dialog>
     `;
   }

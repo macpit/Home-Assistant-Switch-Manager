@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import "../switch-manager-dialog";
 import { notifyDialogClosed } from "../helpers";
+import { t } from "../localize";
 
 interface HelpDialogParams {
   version: string;
@@ -27,27 +28,27 @@ export class SwitchManagerDialogHelp extends LitElement {
     return html`
       <switch-manager-dialog
         @closed=${this.closeDialog}
-        .heading=${"Switch Manager"}
+        .heading=${t("panel.title")}
       >
         <div class="help">
-          <p>
-            Configure what the buttons of your remotes and wall switches do.
-            Each switch is based on a blueprint for its model, so all of its
-            actions live in one place instead of in separate automations.
-          </p>
+          <p>${t("dialog.help.text")}</p>
           ${this._params.documentation
             ? html`<p>
                 <a
                   href=${this._params.documentation}
                   target="_blank"
                   rel="noreferrer"
-                  >Documentation</a
+                  >${t("dialog.help.documentation")}</a
                 >
               </p>`
             : ""}
-          <p class="version">Version ${this._params.version}</p>
+          <p class="version">
+            ${t("dialog.help.version", { version: this._params.version })}
+          </p>
         </div>
-        <button slot="actions" @click=${this.closeDialog}>Close</button>
+        <button slot="actions" @click=${this.closeDialog}>
+          ${t("common.close")}
+        </button>
       </switch-manager-dialog>
     `;
   }
