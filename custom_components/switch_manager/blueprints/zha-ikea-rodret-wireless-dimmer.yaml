@@ -6,7 +6,10 @@ buttons:
   - x: 168
     y: 61
     width: 50
-    actions: # Up
+    conditions:
+    - key: endpoint_id
+      value: 1
+    actions:
       - title: press
         conditions:
           - key: command
@@ -15,10 +18,17 @@ buttons:
         conditions:
           - key: command
             value: "move_with_on_off"
+      - title: hold (released)
+        conditions:
+          - key: command
+            value: "move_up_release"
   - x: 168
     y: 434
     width: 50
-    actions: # Down
+    conditions:
+      - key: endpoint_id
+        value: 1
+    actions:
       - title: press
         conditions:
           - key: command
@@ -27,3 +37,7 @@ buttons:
         conditions:
           - key: command
             value: "move"
+      - title: hold (released)
+        conditions:
+          - key: command
+            value: "move_down_release"
