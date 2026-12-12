@@ -4,6 +4,7 @@ event_type: mqtt
 mqtt_topic_format: zigbee2mqtt/+/action
 info: |
   Hold (released) for both brightness buttons receives the same action event
+  The centre button alternates between sending "on" and "off" on every press, so both trigger press
 buttons:
   ## Not sure why the buttons are back to front and illogical by their numbers??
   - x: 353
@@ -43,6 +44,4 @@ buttons:
     width: 50
     actions:
       - title: press
-        conditions:
-          - key: payload
-            value: "on"
+        conditions: "{{ data.payload in ['on', 'off'] }}"
