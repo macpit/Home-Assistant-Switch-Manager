@@ -3,7 +3,7 @@ import re
 import json
 import copy
 import asyncio
-from .const import DOMAIN, LOGGER, LOOP_MAX_SECONDS, LOOP_INTERVAL_DEFAULT, ZIGBEE2MQTT_DEFAULT_BASE_TOPIC
+from .const import DOMAIN, EVENT_ACTION_TRIGGERED, LOGGER, LOOP_MAX_SECONDS, LOOP_INTERVAL_DEFAULT, ZIGBEE2MQTT_DEFAULT_BASE_TOPIC
 from .helpers import format_mqtt_message, get_val_from_str
 from homeassistant.core import HomeAssistant, Context, callback, Event
 from homeassistant.const import EVENT_STATE_CHANGED, STATE_UNAVAILABLE, STATE_UNKNOWN
@@ -922,8 +922,9 @@ class ManagedSwitchConfig:
                         continue
                     # A release event must end a running loop before its own sequence runs.
                     button.release( action_index )
+                    action_context = self._action_context( context, button_index, action )
                     self._hass.async_create_task(
-                        action.run( data={ "data": data }, context=context, factor=action.scale_factor( data ) )
+                        action.run( data={ "data": data }, context=action_context, factor=action.scale_factor( data ) )
                     )
                     self.button_last_state[button_index] = {
                         "action": action_index,
@@ -933,6 +934,28 @@ class ManagedSwitchConfig:
                     self.notify('action_triggered', { 'button': button_index, 'action': action_index, 'data': data })
 
         self._event_listeners = await create_event_listeners( self._hass, self.blueprint, self.identifier, _processIncoming )
+
+    def _action_context( self, context, button_index: int, action ) -> Context:
+        """A child context of the button event, announced on the bus.
+
+        The logbook attributes a state change to the first event fired with its
+        context, so firing this event before the sequence runs makes the logbook
+        say what the sequence changed was triggered by this switch."""
+        if not action.script:
+            # Nothing will run, so nothing to attribute: keep the logbook quiet.
+            return context
+        action_context = Context( parent_id=context.id if context else None )
+        self._hass.bus.async_fire(
+            EVENT_ACTION_TRIGGERED,
+            {
+                'switch_id': self.id,
+                'name': self.name,
+                'button': button_index + 1,
+                'action': action.blueprint.title,
+            },
+            context=action_context,
+        )
+        return action_context
 
     def stop(self):
         # Restart-safe teardown: cancel in-flight runs but keep Script objects reusable
