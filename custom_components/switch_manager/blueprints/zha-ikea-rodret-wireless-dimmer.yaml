@@ -7,8 +7,8 @@ buttons:
     y: 61
     width: 50
     conditions:
-    - key: endpoint_id
-      value: 1
+      - key: endpoint_id
+        value: 1
     actions:
       - title: press
         conditions:
