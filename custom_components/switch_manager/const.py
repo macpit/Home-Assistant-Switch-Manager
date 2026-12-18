@@ -26,3 +26,7 @@ LOGGER = logging.getLogger(__name__)
 # Base topic Zigbee2MQTT ships with; blueprints use it in mqtt_topic_format.
 # Discovery swaps it for the base topics of the instances actually running.
 ZIGBEE2MQTT_DEFAULT_BASE_TOPIC = 'zigbee2mqtt'
+
+# Fired with a fresh child context before an action's sequence runs, so the logbook
+# can say "triggered by Switch Manager ..." for whatever the sequence changes.
+EVENT_ACTION_TRIGGERED = 'switch_manager_action_triggered'

@@ -6,16 +6,18 @@
 
 > **Switch Manager lives here now.** In August 2026 the original author, [@Sian-Lee-SA](https://github.com/Sian-Lee-SA), officially handed the project over to this repository and marked [the original repo](https://github.com/Sian-Lee-SA/Home-Assistant-Switch-Manager) as deprecated in favour of this one. Many thanks to Sian for the years of work that built Switch Manager in the first place — all development, releases, issues and pull requests now happen here.
 >
-> **What's new since the hand-over (v4.x):**
-> - **Frontend rebuilt on Home Assistant's *current* runtime components** instead of a frozen, bundled copy. This removed the long-standing drift problem and fixed the action editor on recent HA versions: the `input_select` **Option** dropdown works again, **Targets** resolve entities/devices/areas/labels, and you get HA's modern **"Add action"** picker. Legacy UI chrome (menus, dialogs, tabs) was replaced with self-contained, drift-proof components.
-> - Backend kept current with **Home Assistant 2026.x** (up to and including 2026.8).
+> **What's new since the hand-over:**
+> - **v5 — more ways to connect a switch:** **Matter** and any other `event.*` entity, Home Assistant's new **standard button events** (one generic blueprint for every integration that adopts them), **ESPHome** multi-event blueprints and **multiple Zigbee2MQTT instances**.
+> - **Hold to dim, done right:** *Repeat until release* runs an action until the button is let go, with `repeat_count` for dimming that speeds up the longer you hold. Scroll wheels and knobs scale one step by the notches turned.
+> - **v4 — frontend rebuilt on Home Assistant's *current* runtime components** instead of a frozen, bundled copy. This removed the long-standing drift problem: the `input_select` **Option** dropdown, **Targets** (entities/devices/areas/labels) and HA's modern **"Add action"** picker all work. Menus, dialogs and tabs were replaced with self-contained, drift-proof components.
 > - **Auto-heal for blueprint updates** — when a blueprint only gains buttons or actions, your switches are lined up automatically, no more "blueprint mismatch" errors after an update.
 > - **Protocol filter** in the blueprint picker, blueprint search, sortable switch list, duplicate switch, and test-firing actions straight from the editor.
-> - **370+ device blueprints** — Zigbee2MQTT, ZHA, deCONZ, Z-Wave JS, Homematic, Shelly, Hue and more, with many community contributions merged.
+> - **200+ device blueprints** — Zigbee2MQTT, ZHA, deCONZ, Z-Wave JS, Matter, Homematic, Shelly, BTHome, ESPHome, Hue and more, many of them community contributions.
+> - Backend kept current with **Home Assistant 2026.x** (verified up to 2026.10).
 >
 > See the [releases](https://github.com/macpit/Home-Assistant-Switch-Manager/releases) for the full changelog.
 
-> ### ⭐ Thank you for 150+ stars!
+> ### ⭐ Thank you for 390+ stars!
 > If Switch Manager is useful to you, please give it a **[star](https://github.com/macpit/Home-Assistant-Switch-Manager/stargazers)** — it helps other Home Assistant users find the actively maintained version. 🙏
 
 ## Roadmap
@@ -24,16 +26,21 @@ We're looking for community input on what to build next! Vote by opening an [iss
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| **Matter support** | Generic event-entity connection type so Matter remotes (IKEA BILRESA incl. scroll wheel, and others) can be used like any other switch ([#46](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/46), [#51](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/51), [PR #59](https://github.com/macpit/Home-Assistant-Switch-Manager/pull/59)) | **Done in v5.0.0** — `event_entity` connection type, IKEA BILRESA dual button and scroll wheel blueprints |
-| Visual Blueprint Editor | Create blueprints in the GUI instead of writing YAML by hand ([PR #39](https://github.com/macpit/Home-Assistant-Switch-Manager/pull/39)) | In progress |
-| Action Test Buttons in switch config | Fire a single configured action from the switch view ([#50](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/50)) | Planned |
-| Switch Groups | Apply one configuration to several physical switches ([#45](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/45)) | Idea |
+| Visual Blueprint Editor | Create blueprints in the GUI instead of writing YAML by hand (first attempt in [PR #39](https://github.com/macpit/Home-Assistant-Switch-Manager/pull/39), closed; a new approach is planned) | Idea |
 | Blueprint Import via URL/YAML | Import community blueprints directly from a URL or paste YAML — no manual file copying ([#77](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/77)) | Idea |
 | External blueprint repositories | Subscribe to community blueprint repos (GitHub repo or gist) HACS-style, so blueprints don't have to live in this repo ([#77](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/77)) | Idea |
 | "View on GitHub" link per blueprint | Link from the blueprint picker to the blueprint's YAML in this repo for issues and PRs ([#77](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/77)) | Idea |
+| Custom images / icons | Use your own device image or icon for a switch ([#25](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/25), [PR #62](https://github.com/macpit/Home-Assistant-Switch-Manager/pull/62)) | Idea |
+| Switch Groups | Apply one configuration to several physical switches ([#45](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/45)) | Idea |
 | Backup / Export | Export and import switch configurations as YAML for migration or backup | Idea |
 | Search & replace on clone | Replace device/entity IDs when duplicating a switch ([#4](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/4)) | Idea |
+| Activity log attribution | Changes made by an action show *triggered by Switch Manager: switch, button, action* in the activity log ([#110](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/110)) | **Done (v5.7.0)** |
+| HA standard button events | Generic blueprint for event entities that use Home Assistant's standard button event types (Lutron Caseta, ISY994, and ZHA / Matter as they adopt them) | **Done (v5.5.0)** |
+| Accelerated hold to dim | `repeat_count` in *repeat until release* runs; knobs scale a step by the notches turned (`presses_from`) | **Done (v5.5.0)** |
+| ESPHome multi-event blueprints | One ESPHome blueprint listens to several events ([#98](https://github.com/macpit/Home-Assistant-Switch-Manager/pull/98)) | **Done (v5.4.0)** |
+| Multiple Zigbee2MQTT instances | Base topic detection and identifier auto-fill for several Z2M instances ([#71](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/71)) | **Done (v5.2)** |
 | Repeat until release | Hold to dim: an action repeats its sequence until the button's release event arrives ([#27](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/27)) | **Done (v5.1.0)** |
+| Matter support | `event_entity` connection type, so Matter remotes (IKEA BILRESA incl. scroll wheel, and others) work like any other switch ([#46](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/46), [#51](https://github.com/macpit/Home-Assistant-Switch-Manager/issues/51)) | **Done (v5.0.0)** |
 | Blueprint auto-heal | Switches follow blueprints that gain buttons/actions automatically | **Done (v4.3.2)** |
 | Protocol filter in blueprint picker | Filter the blueprint list by Zigbee2MQTT, ZHA, deCONZ, … | **Done (v4.2.0)** |
 | Switch Cloning | Duplicate a switch from the list view three-dot menu | **Done (v3.0.6)** |
@@ -59,7 +66,11 @@ HAS Forum – [Switch Manager v5.0.0 with Matter support](https://community.home
 
 [![Home Assistant Switch Manager ist zurück! Fork rettet das beliebte Tool | Update 2026](images/youtube-smart-live.jpg)](https://www.youtube.com/watch?v=M_hLZacsjP4)
 
-#### New in v5: Matter, repeat until release
+#### New in v5: Matter, repeat until release, standard button events, activity log
+
+**v5.7:** the **Activity** log shows Switch Manager as the trigger of everything an action changes. See [Activity log](#activity-log).
+
+**v5.5:** *repeat until release* passes `repeat_count` (0, 1, 2, …) to the sequence, so a hold can dim in fine steps first and faster the longer you hold. A new generic blueprint **Button (HA standard event entity)** works with any event entity that uses Home Assistant's standard button event types — one switch per button, identified by its `event.*` entity id.
 
 **v5.1:** actions with a release counterpart (hold / hold (released)) can repeat their sequence until the button is let go — hold to dim, hold to change volume. See [Repeat until release](#repeat-until-release-hold-to-dim).
 
@@ -85,9 +96,22 @@ Blueprint picker with protocol filter, and Home Assistant's native **Add action*
 
 ## How to install
 
-### Option 1: HACS (recommended)
+### Option 1: Marketplace / HACS (recommended)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=macpit&repository=Home-Assistant-Switch-Manager&category=integration)
+
+**Home Assistant 2026.11 and newer** — HACS is built in as the **Marketplace**:
+
+1. Go to **Settings** > **Marketplace**
+2. Select **Add from link** in the upper-right corner (the Marketplace asks you to connect GitHub the first time)
+3. Enter `macpit/Home-Assistant-Switch-Manager` and select **Add**
+4. Select **Switch Manager** in the list and install it
+5. Restart Home Assistant
+6. Go to Settings -> Devices & services -> Add integration and add Switch Manager
+
+If you installed Switch Manager through HACS before 2026.11, nothing to do: the Marketplace takes over your HACS repositories and keeps updating them.
+
+**Older Home Assistant versions** — with HACS:
 
 1. Open HACS in your Home Assistant instance
 2. Click the three dots in the top right corner and select **Custom repositories**
@@ -96,13 +120,15 @@ Blueprint picker with protocol filter, and Home Assistant's native **Add action*
 5. Restart Home Assistant
 6. Go to Settings -> Devices & services -> Add integration and add Switch Manager
 
+Switch Manager needs Home Assistant **2026.6** or newer.
+
 ### Switching from the original repo
 
 If you have [Sian-Lee-SA/Home-Assistant-Switch-Manager](https://github.com/Sian-Lee-SA/Home-Assistant-Switch-Manager) installed and want to switch to this fork:
 
 1. Remove the old `custom_components/switch_manager` folder (or uninstall via HACS)
 2. Restart Home Assistant
-3. Install this fork via HACS (see Option 1 above) or manually (see below)
+3. Install this fork via the Marketplace / HACS (see Option 1 above) or manually (see below)
 4. Restart Home Assistant
 
 Your switch configurations are stored separately in `/homeassistant/.storage/switch_manager` and will **not** be deleted when you remove the integration — all your configured switches will come back automatically.
@@ -178,6 +204,10 @@ For actions that have a release counterpart in the blueprint (e.g. **hold** / **
 Blueprints pair actions automatically by title (`hold` → `hold (released)`, or a single `released` / `release` action on the same button). Blueprint authors can override this with `released_by` on the action.
 
 > Sometimes you may want certain buttons or actions handled by the devices default handler. For example, a Zigbee device may already be bound to a certain light which also imo has better response, reliability and stability. To remind you of this, you could add a stop action with a description of why the button shouldn't be changed and being handled somewhere else. Then for other actions that aren't handled elsewhere then you can handle them with this component. It's also fine to allow an external handler to handle the button push aswell as this component so a button could turn on the light handled via Zigbee and the component could start playing music based on the same switch action.
+
+#### Activity log
+
+Whatever an action's sequence changes shows up in Home Assistant's **Activity** (logbook) as triggered by Switch Manager, e.g. *Living room lamp turned on triggered by Switch Manager: Living room switch button 1 press*. Each run also gets its own entry, so you can see which switch, button and action fired. Automations that react to those changes are traced back to the switch as well. Under the hood every run fires a `switch_manager_action_triggered` event (`switch_id`, `name`, `button`, `action`) with its own context, which you can also use as an automation trigger.
 
 #### Variables
 
