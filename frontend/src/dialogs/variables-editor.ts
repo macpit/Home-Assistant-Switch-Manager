@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { customElement, state, query } from "lit/decorators.js";
 import "../switch-manager-dialog";
 import { notifyDialogClosed } from "../helpers";
+import { t } from "../localize";
 
 @customElement("switch-manager-dialog-variables-editor")
 export class SwitchManagerDialogVariablesEditor extends LitElement {
@@ -34,7 +35,10 @@ export class SwitchManagerDialogVariablesEditor extends LitElement {
   render() {
     if (!this._params) return html``;
     return html`
-      <switch-manager-dialog @closed=${this.closeDialog} heading="Variables">
+      <switch-manager-dialog
+        @closed=${this.closeDialog}
+        heading=${t("dialog.variables.title")}
+      >
         <div class="content">
           <ha-yaml-editor
             .defaultValue=${this._variables}
@@ -42,8 +46,10 @@ export class SwitchManagerDialogVariablesEditor extends LitElement {
               (this._variables = e.detail.value)}
           ></ha-yaml-editor>
         </div>
-        <button slot="actions" @click=${this.closeDialog}>Cancel</button>
-        <button slot="actions" @click=${this._save}>Save</button>
+        <button slot="actions" @click=${this.closeDialog}>
+          ${t("common.cancel")}
+        </button>
+        <button slot="actions" @click=${this._save}>${t("common.save")}</button>
       </switch-manager-dialog>
     `;
   }

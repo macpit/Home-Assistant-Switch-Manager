@@ -1,4 +1,157 @@
 {
+  "config_panel": {
+    "panel": {
+      "title": "Switch Manager"
+    },
+    "common": {
+      "actions": "Actions",
+      "cancel": "Cancel",
+      "close": "Close",
+      "delete": "Delete",
+      "disable": "Disable",
+      "enable": "Enable",
+      "loading": "Loading…",
+      "menu": "Menu",
+      "name": "Name",
+      "new_switch": "New Switch",
+      "ok": "OK",
+      "save": "Save",
+      "search": "Search"
+    },
+    "state": {
+      "enabled": "Enabled",
+      "disabled": "Disabled"
+    },
+    "list": {
+      "column": {
+        "actions": "Actions",
+        "image": "Image",
+        "name": "Name",
+        "service": "Service",
+        "state": "State",
+        "type": "Type"
+      },
+      "add": "Add Switch",
+      "duplicate": "Duplicate",
+      "empty": "No Switches configured",
+      "help": "Help",
+      "no_matches": "No matches found",
+      "search": "Search switches",
+      "delete_one": {
+        "title": "Delete switch?",
+        "text": "{name} will be permanently deleted."
+      },
+      "delete_many": {
+        "title": "Delete {count} switches?",
+        "text": "These switches will be permanently deleted:"
+      }
+    },
+    "toast": {
+      "enabled": "Switch Enabled",
+      "disabled": "Switch Disabled",
+      "duplicated": "Switch Duplicated",
+      "saved": "Switch Saved",
+      "button_pressed": "Button Pressed",
+      "mismatch_fixed": "Mismatch Fixed",
+      "debug_enabled": "Debug Enabled. View dev console",
+      "debug_disabled": "Debug Disabled"
+    },
+    "bulk": {
+      "enabled_one": "{count} switch enabled",
+      "enabled_other": "{count} switches enabled",
+      "disabled_one": "{count} switch disabled",
+      "disabled_other": "{count} switches disabled",
+      "deleted_one": "{count} switch deleted",
+      "deleted_other": "{count} switches deleted",
+      "failed": {
+        "enabled_one": "{failed} of {count} switch could not be enabled: {names}",
+        "enabled_other": "{failed} of {count} switches could not be enabled: {names}",
+        "disabled_one": "{failed} of {count} switch could not be disabled: {names}",
+        "disabled_other": "{failed} of {count} switches could not be disabled: {names}",
+        "deleted_one": "{failed} of {count} switch could not be deleted: {names}",
+        "deleted_other": "{failed} of {count} switches could not be deleted: {names}"
+      }
+    },
+    "editor": {
+      "title": "Switch Manager - {name}",
+      "identifier": "Identifier",
+      "rename": "Rename",
+      "rotate": "Rotate",
+      "variables": "Variables",
+      "copy_from": "Copy From",
+      "debug": "Debug",
+      "fix": "Fix",
+      "disabled_alert": "Switch is disabled",
+      "sequence": "Sequence",
+      "mode": {
+        "label": "Mode",
+        "single": "Single",
+        "restart": "Restart",
+        "queued": "Queued",
+        "parallel": "Parallel"
+      },
+      "repeat_until": "Repeat until {action}",
+      "repeat_until_hint": "Run the sequence again and again until the release event of this button arrives. The variable repeat_count (0, 1, 2, …) counts the runs.",
+      "release": "release",
+      "loop_interval": "Interval (ms)",
+      "visual_editor": "Visual Editor",
+      "yaml_editor": "Yaml Editor"
+    },
+    "dialog": {
+      "confirm": {
+        "title": "Confirm"
+      },
+      "help": {
+        "text": "Configure what the buttons of your remotes and wall switches do. Each switch is based on a blueprint for its model, so all of its actions live in one place instead of in separate automations.",
+        "documentation": "Documentation",
+        "version": "Version {version}"
+      },
+      "rename": {
+        "title": "Rename Switch"
+      },
+      "variables": {
+        "title": "Variables"
+      },
+      "copy_from": {
+        "title": "Copy From",
+        "empty": "No other switches with this blueprint found.",
+        "variables": "Copy variables"
+      },
+      "blueprint": {
+        "title": "Select Blueprint",
+        "all": "All ({count})"
+      }
+    },
+    "identifier": {
+      "title": "Switch Identifier",
+      "placeholder": "Identifier",
+      "required": "A switch needs an identifier before it can be saved. Press a button on the switch and pick it from the list below, or type the identifier yourself.",
+      "empty_error": "Enter an identifier or press a button on the switch and select it below.",
+      "discovering": "Press a button on your switch to auto-discover its identifier...",
+      "device_id": "device id",
+      "hint": {
+        "event_entity": "Identifier is the Home Assistant {device_id} of the remote; its {event_entities} entities are used.",
+        "mqtt_one": "MQTT Discovery Topic: {topics}",
+        "mqtt_other": "MQTT Discovery Topics: {topics}",
+        "esphome": "ESPHome Events: {events}",
+        "event_type": "Event Type: {type}"
+      },
+      "link": {
+        "devices": "Devices",
+        "mqtt_tool": "MQTT Tool",
+        "event_tool": "Event Tool"
+      },
+      "z2m": {
+        "loading": "Looking for Zigbee2MQTT instances...",
+        "instance": "Zigbee2MQTT instance",
+        "all": "All ({count} found)",
+        "default": "Default ({topic})",
+        "custom": "Custom base topic...",
+        "custom_placeholder": "Base topic, e.g. zigbee2mqtt",
+        "none": "No Zigbee2MQTT instance detected on the broker (no retained {topic}). Listening on the blueprint default; pick \"Custom base topic...\" if yours differs."
+      }
+    }
+  },
   "issues": {
     "mismatch": {
       "title": "Switch/Blueprint mismatch for {name}",

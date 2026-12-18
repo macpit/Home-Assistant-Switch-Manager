@@ -1,6 +1,8 @@
 // Logic behind the switch list, free of DOM and Home Assistant so it can be
-// unit tested on its own. Rows must stay plain, cloneable data: ha-data-table
-// hands them to a worker for filtering and sorting.
+// unit tested on its own. The strings it builds come from the panel's own
+// translator, which needs neither. Rows must stay plain, cloneable data:
+// ha-data-table hands them to a worker for filtering and sorting.
+import { t } from "./localize";
 import type { SwitchConfig, SwitchListItem } from "./types";
 
 export type SortDirection = "asc" | "desc";
@@ -34,7 +36,7 @@ export function toListItems(
       name: sw.name,
       service: bp.service || "",
       type: bp.name || "",
-      state: sw.enabled ? "Enabled" : "Disabled",
+      state: t(sw.enabled ? "state.enabled" : "state.disabled"),
       actions: id,
     };
   });
@@ -88,16 +90,18 @@ export async function runForEach<T>(
   return failed;
 }
 
+export type BulkAction = "enabled" | "disabled" | "deleted";
+
 export function bulkResult(
-  verb: string,
+  action: BulkAction,
   total: number,
   failed: SwitchListItem[]
 ): string {
-  const count = (n: number) => `${n} ${n === 1 ? "switch" : "switches"}`;
   if (!failed.length) {
-    return `${count(total)} ${verb}`;
+    return t.plural(`bulk.${action}`, total);
   }
-  return `${failed.length} of ${count(total)} could not be ${verb}: ${failed
-    .map((item) => item.name)
-    .join(", ")}`;
+  return t.plural(`bulk.failed.${action}`, total, {
+    failed: failed.length,
+    names: failed.map((item) => item.name).join(", "),
+  });
 }

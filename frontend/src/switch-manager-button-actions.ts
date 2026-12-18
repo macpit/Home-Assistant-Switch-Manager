@@ -1,5 +1,6 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property, query } from "lit/decorators.js";
+import { t } from "./localize";
 import type { HomeAssistant, BlueprintButtonAction, SwitchConfigButtonAction } from "./types";
 
 // Custom tab strip — replaces HA's legacy paper-tabs/paper-tab, which current HA
@@ -28,7 +29,7 @@ export class SwitchManagerButtonActions extends LitElement {
               index="${idx}"
               @click=${() => this._select(idx)}
             >
-              <span class="title">${action.title}</span>
+              <span class="title">${t.action(action.title)}</span>
               ${seqLen ? html`<span class="chip">${seqLen}</span>` : ""}
               ${action.title === "init"
                 ? html`<ha-svg-icon

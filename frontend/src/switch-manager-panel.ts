@@ -1,6 +1,7 @@
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, type PropertyValues } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { loadHaComponents } from "./load-ha-components";
+import { loadTranslations, t } from "./localize";
 import type { HomeAssistant, Panel, Route } from "./types";
 
 import "./switch-manager-index";
@@ -37,6 +38,8 @@ export class SwitchManagerPanel extends LitElement {
 
   @state() private _params: Record<string, string> = {};
   @state() private _componentsLoaded = false;
+  @state() private _stringsLoaded = false;
+  private _language?: string;
   private _route?: Route;
 
   @property({ attribute: false })
@@ -56,9 +59,27 @@ export class SwitchManagerPanel extends LitElement {
     return this._route;
   }
 
+  // Home Assistant serves the panel's strings, so the panel waits for them
+  // before it renders anything and every component can then just import `t`.
+  protected willUpdate(changed: PropertyValues) {
+    const language = this.hass?.language ?? "";
+    if (changed.has("hass") && language !== this._language) {
+      this._language = language;
+      // Children read `t` as they are built, so they are taken down and put
+      // back up around a load rather than left speaking the old language.
+      this._stringsLoaded = false;
+      this._loadStrings();
+    }
+  }
+
+  private async _loadStrings() {
+    await loadTranslations(this.hass);
+    this._stringsLoaded = true;
+  }
+
   render() {
-    if (!this._componentsLoaded) {
-      return html`<div class="loading">Loading…</div>`;
+    if (!this._componentsLoaded || !this._stringsLoaded) {
+      return html`<div class="loading">${t("common.loading")}</div>`;
     }
     if ("action" in this._params) {
       return html`

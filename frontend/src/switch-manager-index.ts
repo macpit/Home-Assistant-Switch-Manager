@@ -15,6 +15,7 @@ import {
   showDialog,
   assetUrl,
 } from "./helpers";
+import { t } from "./localize";
 import {
   bulkResult,
   needsEnabledChange,
@@ -49,9 +50,6 @@ const mdiDotsVertical =
 const TABLE_TAG = "hass-tabs-subpage-data-table";
 const SORT_STORAGE_KEY = "switchManagerSort";
 
-// A single tab makes HA show its name as the page title
-const TABS = [{ name: "Switch Manager", path: "/switch_manager" }];
-
 // Cell templates render inside ha-data-table's shadow root, out of reach of our
 // stylesheet, so they bring their own styles.
 const IMAGE_CELL_STYLE =
@@ -83,6 +81,8 @@ export class SwitchManagerIndex extends LitElement {
 
   private _sorting!: ListSorting;
   private _columns = this._createColumns();
+  // A single tab makes HA show its name as the page title
+  private _tabs = [{ name: t("panel.title"), path: navigateTo() }];
   private _request = 0;
 
   connectedCallback() {
@@ -102,7 +102,7 @@ export class SwitchManagerIndex extends LitElement {
     return {
       icon: {
         title: "",
-        label: "Image",
+        label: t("list.column.image"),
         // "icon" would squash the pictures into 24x24
         type: "flex",
         showNarrow: true,
@@ -113,7 +113,7 @@ export class SwitchManagerIndex extends LitElement {
         template: (item: SwitchListItem) => this._renderImage(item),
       },
       name: {
-        title: "Name",
+        title: t("list.column.name"),
         main: true,
         sortable: true,
         filterable: true,
@@ -121,19 +121,19 @@ export class SwitchManagerIndex extends LitElement {
         template: (item: SwitchListItem) => this._renderName(item),
       },
       service: {
-        title: "Service",
+        title: t("list.column.service"),
         sortable: true,
         filterable: true,
         groupable: true,
       },
       type: {
-        title: "Type",
+        title: t("list.column.type"),
         sortable: true,
         filterable: true,
         groupable: true,
       },
       state: {
-        title: "State",
+        title: t("list.column.state"),
         sortable: true,
         groupable: true,
         type: "overflow",
@@ -148,7 +148,7 @@ export class SwitchManagerIndex extends LitElement {
       },
       actions: {
         title: "",
-        label: "Actions",
+        label: t("list.column.actions"),
         type: "overflow-menu",
         showNarrow: true,
         lastFixed: true,
@@ -215,17 +215,17 @@ export class SwitchManagerIndex extends LitElement {
     return [
       {
         path: item.enabled ? mdiStop : mdiPlay,
-        label: item.enabled ? "Disable" : "Enable",
+        label: t(item.enabled ? "common.disable" : "common.enable"),
         action: () => this._setEnabled(item, !item.enabled),
       },
       {
         path: mdiContentCopy,
-        label: "Duplicate",
+        label: t("list.duplicate"),
         action: () => this._duplicate(item.switch_id),
       },
       {
         path: mdiDelete,
-        label: "Delete",
+        label: t("common.delete"),
         action: () => this._confirmDelete([item]),
         warning: true,
       },
@@ -241,8 +241,8 @@ export class SwitchManagerIndex extends LitElement {
   }
 
   private get _emptyText() {
-    if (!this._loaded) return "Loading…";
-    return this._data.length ? "No matches found" : "No Switches configured";
+    if (!this._loaded) return t("common.loading");
+    return t(this._data.length ? "list.no_matches" : "list.empty");
   }
 
   private _renderTable() {
@@ -253,7 +253,7 @@ export class SwitchManagerIndex extends LitElement {
         .hass=${this.hass}
         .narrow=${this.narrow}
         .route=${this.route}
-        .tabs=${TABS}
+        .tabs=${this._tabs}
         .mainPage=${true}
         .hasFab=${true}
         .clickable=${true}
@@ -264,7 +264,7 @@ export class SwitchManagerIndex extends LitElement {
         .initialSorting=${this._sorting}
         .selected=${this._selected.length}
         .noDataText=${this._emptyText}
-        .searchLabel=${"Search switches"}
+        .searchLabel=${t("list.search")}
         @row-click=${(ev: CustomEvent) => this._editSwitch(ev.detail.id)}
         @selection-changed=${(ev: CustomEvent) => {
           this._selected = [...ev.detail.value];
@@ -281,19 +281,19 @@ export class SwitchManagerIndex extends LitElement {
           <ha-icon-button
             slot="trigger"
             .path=${mdiDotsVertical}
-            .label=${"Actions"}
+            .label=${t("common.actions")}
           ></ha-icon-button>
           <ha-dropdown-item value="enable">
             <ha-svg-icon slot="icon" .path=${mdiPlay}></ha-svg-icon>
-            Enable
+            ${t("common.enable")}
           </ha-dropdown-item>
           <ha-dropdown-item value="disable">
             <ha-svg-icon slot="icon" .path=${mdiStop}></ha-svg-icon>
-            Disable
+            ${t("common.disable")}
           </ha-dropdown-item>
           <ha-dropdown-item value="delete" variant="danger">
             <ha-svg-icon slot="icon" .path=${mdiDelete}></ha-svg-icon>
-            Delete
+            ${t("common.delete")}
           </ha-dropdown-item>
         </ha-dropdown>
         ${this._renderFab("fab")}
@@ -308,7 +308,7 @@ export class SwitchManagerIndex extends LitElement {
           .hass=${this.hass}
           .narrow=${this.narrow}
         ></ha-menu-button>
-        <div class="main-title">Switch Manager</div>
+        <div class="main-title">${t("panel.title")}</div>
         ${this._renderHelpButton()}
       </div>
       <div class="list">
@@ -325,7 +325,7 @@ export class SwitchManagerIndex extends LitElement {
                     <div class="name">${this._renderName(item)}</div>
                     ${item.enabled || this.narrow
                       ? nothing
-                      : html`<span>Disabled</span>`}
+                      : html`<span>${t("state.disabled")}</span>`}
                     <div @click=${stopPropagation}>
                       ${this._renderMenu(item)}
                     </div>
@@ -341,7 +341,7 @@ export class SwitchManagerIndex extends LitElement {
   private _renderHelpButton() {
     return html`<ha-icon-button
       .path=${mdiHelpCircleOutline}
-      .label=${"Help"}
+      .label=${t("list.help")}
       @click=${this._showHelp}
     ></ha-icon-button>`;
   }
@@ -349,7 +349,7 @@ export class SwitchManagerIndex extends LitElement {
   private _renderFab(slot?: string) {
     return html`<switch-manager-fab
       slot=${slot ?? nothing}
-      label="Add Switch"
+      label=${t("list.add")}
       .path=${mdiPlus}
       @click=${this._showBlueprintDialog}
     ></switch-manager-fab>`;
@@ -411,7 +411,7 @@ export class SwitchManagerIndex extends LitElement {
       showToast(this, e.message);
       return false;
     }
-    showToast(this, `Switch ${enabled ? "Enabled" : "Disabled"}`);
+    showToast(this, t(enabled ? "toast.enabled" : "toast.disabled"));
     await this._populateSwitches();
     return true;
   }
@@ -463,7 +463,7 @@ export class SwitchManagerIndex extends LitElement {
         type: wsType("config/duplicate"),
         config_id: switchId,
       });
-      showToast(this, "Switch Duplicated");
+      showToast(this, t("toast.duplicated"));
       navigate(navigateTo(`edit/${res.config_id}`));
     } catch (e: any) {
       showToast(this, e.message);
@@ -480,13 +480,15 @@ export class SwitchManagerIndex extends LitElement {
       "switch-manager-dialog-confirm",
       () => import("./dialogs/confirm"),
       {
-        title: single ? "Delete switch?" : `Delete ${items.length} switches?`,
+        title: single
+          ? t("list.delete_one.title")
+          : t("list.delete_many.title", { count: items.length }),
         text: single
-          ? `${items[0].name} will be permanently deleted.`
-          : "These switches will be permanently deleted:",
+          ? t("list.delete_one.text", { name: items[0].name })
+          : t("list.delete_many.text"),
         items: single ? undefined : items.map((item) => item.name),
-        confirmText: "Delete",
-        dismissText: "Cancel",
+        confirmText: t("common.delete"),
+        dismissText: t("common.cancel"),
         confirm: () => this._delete(items),
         confirmation: true,
         destructive: true,
