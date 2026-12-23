@@ -1,0 +1,45 @@
+# Flic 2 via the custom integration flic_button
+# (https://github.com/michis0806/ha_flic_buttons).
+#
+# The integration fires no bus events. Each Flic 2 gets one event entity
+# (device_class button; its entity id depends on the HA language) with the
+# event types click, double_click and hold. Switch Manager listens to its
+# state changes
+# (event_type: event_entity); the blueprint-level condition on `platform`
+# keeps other event entities out.
+#
+# The identifier is the Home Assistant device id of the button, so the Flic is
+# picked as the device.
+#
+# Flic Duo and Flic Twist expose more event types and two event entities; they
+# are not covered by this blueprint.
+#
+# Note: a press on a Flic 2 that is not connected first re-establishes the
+# connection and is then delivered with `was_queued: true`. That is the normal
+# case for these buttons, so queued presses are intentionally NOT filtered.
+
+name: Flic 2 (flic_button)
+service: Flic
+event_type: event_entity
+identifier_key: device_id
+info: >-
+  Flic 2 via the custom integration flic_button. Use the device id of the button
+  as identifier. A press on a disconnected Flic is delivered after the connection
+  has been re-established (was_queued) and still triggers the action.
+conditions:
+  - key: platform
+    value: flic_button
+buttons:
+  - actions:
+      - title: press
+        conditions:
+          - key: event_type
+            value: click
+      - title: press 2x
+        conditions:
+          - key: event_type
+            value: double_click
+      - title: hold
+        conditions:
+          - key: event_type
+            value: hold
