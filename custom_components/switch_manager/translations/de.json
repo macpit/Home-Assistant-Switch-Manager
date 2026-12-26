@@ -1,0 +1,8 @@
+{
+  "issues": {
+    "mismatch": {
+      "title": "Schalter und Blueprint passen bei {name} nicht zusammen",
+      "description": "Dieses Problem lässt sich nicht automatisch beheben. Klicke auf „Mehr erfahren“, um direkt zur Bearbeitungsseite zu gelangen und es dort zu beheben."
+    }
+  }
+}
