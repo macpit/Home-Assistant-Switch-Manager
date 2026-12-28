@@ -1,0 +1,18 @@
+name: Philips Hue Smart Button (RDM005)
+service: Zigbee2MQTT
+event_type: mqtt
+mqtt_topic_format: zigbee2mqtt/+/action
+info: |
+  For the newer Hue smart button (model RDM005), which reports different actions from the original (ROM001).
+  A press sends "on" or "off" (the button alternates between them), and a hold sends repeated
+  brightness_step_up or brightness_step_down, then brightness_stop on release.
+buttons:
+  - actions:
+      - title: press
+        conditions: "{{ data.payload in ['on', 'off'] }}"
+      - title: hold
+        conditions: "{{ data.payload in ['brightness_step_up', 'brightness_step_down'] }}"
+      - title: hold (released)
+        conditions:
+          - key: payload
+            value: brightness_stop
