@@ -1,0 +1,202 @@
+{
+  "issues": {
+    "mismatch": {
+      "title": "Przełącznik i blueprint nie pasują do siebie: {name}",
+      "description": "Tego problemu nie można rozwiązać automatycznie. Kliknij „Dowiedz się więcej”, aby przejść bezpośrednio do strony edycji i go naprawić"
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Przeładuj",
+      "description": "Przeładowuje blueprinty i przełączniki. Zatrzymuje też uruchomione sekwencje"
+    },
+    "set_variables": {
+      "name": "Ustaw zmienne przełącznika",
+      "description": "Dynamicznie ustawia zmienne przełącznika",
+      "fields": {
+        "switch_id": {
+          "name": "ID przełącznika",
+          "description": "ID przełącznika. Jest to numer na końcu adresu jego strony edycji."
+        },
+        "variables": {
+          "name": "Zmienne",
+          "description": "Kod YAML zmiennych"
+        }
+      }
+    }
+  },
+  "config_panel": {
+    "common": {
+      "actions": "Akcje",
+      "cancel": "Anuluj",
+      "close": "Zamknij",
+      "confirm": "Potwierdź",
+      "delete": "Usuń",
+      "disable": "Wyłącz",
+      "disabled": "Wyłączony",
+      "enable": "Włącz",
+      "enabled": "Włączony",
+      "help": "Pomoc",
+      "loading": "Ładowanie…",
+      "menu": "Menu",
+      "name": "Nazwa",
+      "ok": "OK",
+      "save": "Zapisz"
+    },
+    "list": {
+      "add": "Dodaj przełącznik",
+      "duplicate": "Duplikuj",
+      "duplicated": "Przełącznik zduplikowany",
+      "empty": "Brak skonfigurowanych przełączników",
+      "image": "Obraz",
+      "no_matches": "Brak wyników",
+      "search": "Szukaj przełączników",
+      "service": "Usługa",
+      "state": "Stan",
+      "type": "Typ",
+      "switch_enabled": "Przełącznik włączony",
+      "switch_disabled": "Przełącznik wyłączony"
+    },
+    "bulk": {
+      "enabled": "Włączone przełączniki: {count}",
+      "disabled": "Wyłączone przełączniki: {count}",
+      "deleted": "Usunięte przełączniki: {count}",
+      "enabled_failed": "Nie udało się włączyć {failed} z {count}: {names}",
+      "disabled_failed": "Nie udało się wyłączyć {failed} z {count}: {names}",
+      "deleted_failed": "Nie udało się usunąć {failed} z {count}: {names}"
+    },
+    "delete": {
+      "title": "Usunąć przełącznik?",
+      "title_many": "Usunąć zaznaczone przełączniki ({count})?",
+      "text": "{name} zostanie trwale usunięty.",
+      "text_many": "Te przełączniki zostaną trwale usunięte:"
+    },
+    "editor": {
+      "button_pressed": "Naciśnięto przycisk",
+      "copy_from": "Kopiuj z",
+      "debug": "Debugowanie",
+      "debug_disabled": "Debugowanie wyłączone",
+      "debug_enabled": "Debugowanie włączone. Sprawdź konsolę przeglądarki",
+      "fix": "Napraw",
+      "identifier": "Identyfikator",
+      "interval": "Interwał (ms)",
+      "is_disabled": "Przełącznik jest wyłączony",
+      "mismatch_fixed": "Niezgodność naprawiona",
+      "mode": "Tryb",
+      "new_switch": "Nowy przełącznik",
+      "rename": "Zmień nazwę",
+      "repeat_until": "Powtarzaj do: {action}",
+      "repeat_help": "Wykonuje sekwencję w kółko, aż ten przycisk zostanie zwolniony. Zmienna repeat_count (0, 1, 2, …) liczy wykonania.",
+      "rotate": "Obróć",
+      "saved": "Przełącznik zapisany",
+      "sequence": "Sekwencja",
+      "variables": "Zmienne",
+      "visual_editor": "Edytor wizualny",
+      "yaml_editor": "Edytor YAML"
+    },
+    "rename": {
+      "title": "Zmień nazwę przełącznika"
+    },
+    "copy": {
+      "none": "Nie znaleziono innych przełączników z tym blueprintem.",
+      "variables": "Kopiuj zmienne"
+    },
+    "help": {
+      "text": "Skonfiguruj, co robią przyciski Twoich pilotów i przełączników ściennych. Każdy przełącznik opiera się na blueprincie dla swojego modelu, więc wszystkie jego akcje są w jednym miejscu zamiast w osobnych automatyzacjach.",
+      "documentation": "Dokumentacja",
+      "version": "Wersja {version}"
+    },
+    "blueprints": {
+      "title": "Wybierz blueprint",
+      "search": "Szukaj",
+      "all": "Wszystkie ({count})"
+    },
+    "identifier": {
+      "title": "Identyfikator przełącznika",
+      "required": "Przełącznik musi mieć identyfikator, zanim będzie można go zapisać. Naciśnij przycisk na przełączniku i wybierz go z listy poniżej albo wpisz identyfikator ręcznie.",
+      "missing": "Wpisz identyfikator albo naciśnij przycisk na przełączniku i wybierz go poniżej.",
+      "device_hint": "Identyfikator to ID urządzenia pilota w Home Assistant; używane są jego encje zdarzeń.",
+      "devices": "Urządzenia",
+      "mqtt_topics": "Wykrywanie MQTT:",
+      "mqtt_tool": "Narzędzie MQTT",
+      "esphome_events": "Zdarzenia ESPHome:",
+      "event_type": "Typ zdarzenia:",
+      "event_tool": "Narzędzie zdarzeń",
+      "listening": "Naciśnij przycisk na przełączniku, aby automatycznie wykryć jego identyfikator…"
+    },
+    "zigbee2mqtt": {
+      "loading": "Szukanie instancji Zigbee2MQTT…",
+      "instance": "Instancja Zigbee2MQTT",
+      "all": "Wszystkie (znaleziono: {count})",
+      "default": "Domyślny ({topic})",
+      "custom": "Własny temat bazowy…",
+      "custom_placeholder": "Temat bazowy, np. zigbee2mqtt",
+      "none": "Nie wykryto instancji Zigbee2MQTT na brokerze (brak zachowanej wiadomości w {topic}). Używany jest domyślny temat z blueprintu; wybierz własny temat bazowy, jeśli Twój jest inny."
+    },
+    "error": {
+      "blueprint_not_loaded": "Blueprint {blueprint} nie jest załadowany, sprawdź logi",
+      "buttons_mismatch": "Przyciski tego przełącznika nie pasują do blueprintu {blueprint}",
+      "actions_mismatch": "Akcje tego przełącznika nie pasują do blueprintu {blueprint}"
+    },
+    "action": {
+      "both_hold": "przytrzymanie (oba)",
+      "both_init": "początek (oba)",
+      "both_press": "naciśnięcie (oba)",
+      "brightness_step_down": "jasność krok w dół",
+      "brightness_step_up": "jasność krok w górę",
+      "color_temperature_step_down": "temperatura barwowa krok w dół",
+      "color_temperature_step_up": "temperatura barwowa krok w górę",
+      "double_press": "podwójne naciśnięcie",
+      "either_hold": "przytrzymanie (jeden z dwóch)",
+      "fast": "szybko",
+      "hold": "przytrzymanie",
+      "hold_1s": "przytrzymanie (1 s)",
+      "hold_released": "przytrzymanie (zwolnione)",
+      "hold_step_down": "przytrzymanie (krok w dół)",
+      "hold_step_up": "przytrzymanie (krok w górę)",
+      "hue_move": "zmiana odcienia",
+      "hue_stop": "zatrzymanie odcienia",
+      "init": "początek",
+      "long": "długie",
+      "long_press": "długie naciśnięcie",
+      "motion": "ruch",
+      "off": "wył.",
+      "on": "wł.",
+      "person": "osoba",
+      "press": "naciśnięcie",
+      "press_delayed": "naciśnięcie (opóźnione)",
+      "press_off": "naciśnięcie (wył.)",
+      "press_on": "naciśnięcie (wł.)",
+      "press_2x_hold_released": "naciśnięcie 2x (przytrzymanie zwolnione)",
+      "press_3x_hold_released": "naciśnięcie 3x (przytrzymanie zwolnione)",
+      "press_many_times": "wielokrotne naciśnięcie",
+      "release": "zwolnienie",
+      "released": "zwolniony",
+      "repeat": "powtarzanie",
+      "rotate": "obrót",
+      "rotate_stopped": "obrót (zatrzymany)",
+      "rotate_anti_clockwise_start": "obrót w lewo (start)",
+      "rotate_anti_clockwise_stop": "obrót w lewo (stop)",
+      "rotate_clockwise_start": "obrót w prawo (start)",
+      "rotate_clockwise_stop": "obrót w prawo (stop)",
+      "rotate_left": "obrót w lewo",
+      "rotate_left_pressed": "obrót w lewo (wciśnięty)",
+      "rotate_right": "obrót w prawo",
+      "rotate_right_pressed": "obrót w prawo (wciśnięty)",
+      "saturation_move": "zmiana nasycenia",
+      "shake": "potrząśnięcie",
+      "single_press": "pojedyncze naciśnięcie",
+      "slow": "wolno",
+      "start": "start",
+      "step": "krok",
+      "step_down": "krok w dół",
+      "step_up": "krok w górę",
+      "swipe_left": "przesunięcie w lewo",
+      "swipe_right": "przesunięcie w prawo",
+      "toggle": "przełączenie",
+      "toggle_s1": "przełączenie s1",
+      "toggle_s2": "przełączenie s2"
+    },
+    "action_repeated": "{action} {times}x"
+  }
+}

@@ -3,6 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import type { HomeAssistant, Blueprint, BlueprintsResponse } from "../types";
 import { wsType, navigateTo, navigate, assetUrl, notifyDialogClosed } from "../helpers";
 import "../switch-manager-dialog";
+import { t } from "../localize";
 
 @customElement("switch-manager-dialog-blueprint-selector")
 export class SwitchManagerDialogBlueprintSelector extends LitElement {
@@ -64,11 +65,11 @@ export class SwitchManagerDialogBlueprintSelector extends LitElement {
     });
 
     return html`
-      <switch-manager-dialog @closed=${this.closeDialog} heading="Select Blueprint">
+      <switch-manager-dialog @closed=${this.closeDialog} heading=${t("blueprints.title")}>
         <input
           class="search"
           type="text"
-          placeholder="Search"
+          placeholder=${t("blueprints.search")}
           .value=${this._filter}
           @input=${(e: Event) =>
             (this._filter = (e.target as HTMLInputElement).value)}
@@ -79,7 +80,7 @@ export class SwitchManagerDialogBlueprintSelector extends LitElement {
           @change=${(e: Event) =>
             (this._protocol = (e.target as HTMLSelectElement).value)}
         >
-          <option value="">All (${this._blueprints.length})</option>
+          <option value="">${t("blueprints.all", { count: this._blueprints.length })}</option>
           ${options.map(
             ([key, count]) =>
               html`<option value=${key}>${key} (${count})</option>`
@@ -110,7 +111,7 @@ export class SwitchManagerDialogBlueprintSelector extends LitElement {
             `
           )}
         </div>
-        <button slot="actions" @click=${this.closeDialog}>Cancel</button>
+        <button slot="actions" @click=${this.closeDialog}>${t("common.cancel")}</button>
       </switch-manager-dialog>
     `;
   }

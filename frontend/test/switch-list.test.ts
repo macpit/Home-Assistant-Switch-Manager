@@ -124,13 +124,13 @@ describe("bulkResult", () => {
   const rows = toListItems(byId(config("1", "A"), config("2", "B")));
 
   it("counts", () => {
-    expect(bulkResult("enabled", 1, [])).toBe("1 switch enabled");
-    expect(bulkResult("deleted", 2, [])).toBe("2 switches deleted");
+    expect(bulkResult("enabled", 1, [])).toBe("Switches enabled: 1");
+    expect(bulkResult("deleted", 2, [])).toBe("Switches deleted: 2");
   });
 
   it("names what failed", () => {
     expect(bulkResult("deleted", 2, [rows[1]])).toBe(
-      "1 of 2 switches could not be deleted: B"
+      "1 of 2 could not be deleted: B"
     );
   });
 });

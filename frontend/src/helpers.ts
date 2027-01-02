@@ -1,4 +1,5 @@
 import { Blueprint, SwitchConfig } from "./types";
+import { t } from "./localize";
 
 export const DOMAIN = "switch_manager";
 export const SCRIPT_MODES = ["single", "restart", "queued", "parallel"];
@@ -24,7 +25,7 @@ export function navigate(path: string): void {
 export function createEmptyConfig(blueprint: Blueprint): SwitchConfig {
   const config: SwitchConfig = {
     id: null,
-    name: "New Switch",
+    name: t("editor.new_switch"),
     enabled: true,
     identifier: "",
     blueprint: blueprint,

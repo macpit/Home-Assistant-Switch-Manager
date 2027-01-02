@@ -22,5 +22,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/macpit/Home-Assistant-Switch-Manager/issues",
   "requirements": [],
-  "version": "5.7.1"
+  "version": "5.8.0b1"
 }

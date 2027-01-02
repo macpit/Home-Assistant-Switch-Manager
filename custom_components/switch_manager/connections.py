@@ -190,7 +190,7 @@ async def async_setup_connections( hass ):
         config.setEnabled( msg['enabled'] )
         await config.start()
 
-        await store.set_managed_switch( config )
+        await store.set_enabled( config.id, config.enabled )
 
         connection.send_result(msg['id'], {
             "switch_id": config.id,
@@ -274,7 +274,7 @@ async def async_setup_connections( hass ):
     ) -> None:
         if 'skip_config_id' not in msg:
             msg['skip_config_id'] = '';
-        data = [s for s in hass.data[DOMAIN][CONF_MANAGED_SWITCHES].values() if s.blueprint.id == msg['blueprint_id'] and s.id != msg['skip_config_id']];
+        data = [s for s in hass.data[DOMAIN][CONF_MANAGED_SWITCHES].values() if s.valid_blueprint and s.blueprint.id == msg['blueprint_id'] and s.id != msg['skip_config_id']];
 
         connection.send_result( msg['id'], {
             "switches": data

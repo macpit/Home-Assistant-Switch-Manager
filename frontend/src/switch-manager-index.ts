@@ -27,6 +27,7 @@ import {
 import "./dialogs/blueprint-selector";
 import "./switch-manager-menu";
 import "./switch-manager-fab";
+import { t } from "./localize";
 
 // MDI icon paths
 const mdiPlus = "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";
@@ -82,7 +83,9 @@ export class SwitchManagerIndex extends LitElement {
   };
 
   private _sorting!: ListSorting;
-  private _columns = this._createColumns();
+  private _configs: ConfigsResponse["configs"] = {};
+  private _columns!: Record<string, unknown>;
+  private _localize?: HomeAssistant["localize"] | null = null;
   private _request = 0;
 
   connectedCallback() {
@@ -97,12 +100,21 @@ export class SwitchManagerIndex extends LitElement {
     this._populateSwitches();
   }
 
+  // Columns and rows carry translated text, but must stay the same objects
+  // between renders, so they are only rebuilt when the translations change.
+  protected willUpdate() {
+    if (this._localize === this.hass.localize) return;
+    this._localize = this.hass.localize;
+    this._columns = this._createColumns();
+    this._data = toListItems(this._configs);
+  }
+
   // On narrow screens ha-data-table shows only `main` and `showNarrow` columns
   private _createColumns(): Record<string, unknown> {
     return {
       icon: {
         title: "",
-        label: "Image",
+        label: t("list.image"),
         // "icon" would squash the pictures into 24x24
         type: "flex",
         showNarrow: true,
@@ -113,7 +125,7 @@ export class SwitchManagerIndex extends LitElement {
         template: (item: SwitchListItem) => this._renderImage(item),
       },
       name: {
-        title: "Name",
+        title: t("common.name"),
         main: true,
         sortable: true,
         filterable: true,
@@ -121,19 +133,19 @@ export class SwitchManagerIndex extends LitElement {
         template: (item: SwitchListItem) => this._renderName(item),
       },
       service: {
-        title: "Service",
+        title: t("list.service"),
         sortable: true,
         filterable: true,
         groupable: true,
       },
       type: {
-        title: "Type",
+        title: t("list.type"),
         sortable: true,
         filterable: true,
         groupable: true,
       },
       state: {
-        title: "State",
+        title: t("list.state"),
         sortable: true,
         groupable: true,
         type: "overflow",
@@ -148,7 +160,7 @@ export class SwitchManagerIndex extends LitElement {
       },
       actions: {
         title: "",
-        label: "Actions",
+        label: t("common.actions"),
         type: "overflow-menu",
         showNarrow: true,
         lastFixed: true,
@@ -215,17 +227,17 @@ export class SwitchManagerIndex extends LitElement {
     return [
       {
         path: item.enabled ? mdiStop : mdiPlay,
-        label: item.enabled ? "Disable" : "Enable",
+        label: item.enabled ? t("common.disable") : t("common.enable"),
         action: () => this._setEnabled(item, !item.enabled),
       },
       {
         path: mdiContentCopy,
-        label: "Duplicate",
+        label: t("list.duplicate"),
         action: () => this._duplicate(item.switch_id),
       },
       {
         path: mdiDelete,
-        label: "Delete",
+        label: t("common.delete"),
         action: () => this._confirmDelete([item]),
         warning: true,
       },
@@ -241,8 +253,8 @@ export class SwitchManagerIndex extends LitElement {
   }
 
   private get _emptyText() {
-    if (!this._loaded) return "Loading…";
-    return this._data.length ? "No matches found" : "No Switches configured";
+    if (!this._loaded) return t("common.loading");
+    return this._data.length ? t("list.no_matches") : t("list.empty");
   }
 
   private _renderTable() {
@@ -264,7 +276,7 @@ export class SwitchManagerIndex extends LitElement {
         .initialSorting=${this._sorting}
         .selected=${this._selected.length}
         .noDataText=${this._emptyText}
-        .searchLabel=${"Search switches"}
+        .searchLabel=${t("list.search")}
         @row-click=${(ev: CustomEvent) => this._editSwitch(ev.detail.id)}
         @selection-changed=${(ev: CustomEvent) => {
           this._selected = [...ev.detail.value];
@@ -281,19 +293,19 @@ export class SwitchManagerIndex extends LitElement {
           <ha-icon-button
             slot="trigger"
             .path=${mdiDotsVertical}
-            .label=${"Actions"}
+            .label=${t("common.actions")}
           ></ha-icon-button>
           <ha-dropdown-item value="enable">
             <ha-svg-icon slot="icon" .path=${mdiPlay}></ha-svg-icon>
-            Enable
+            ${t("common.enable")}
           </ha-dropdown-item>
           <ha-dropdown-item value="disable">
             <ha-svg-icon slot="icon" .path=${mdiStop}></ha-svg-icon>
-            Disable
+            ${t("common.disable")}
           </ha-dropdown-item>
           <ha-dropdown-item value="delete" variant="danger">
             <ha-svg-icon slot="icon" .path=${mdiDelete}></ha-svg-icon>
-            Delete
+            ${t("common.delete")}
           </ha-dropdown-item>
         </ha-dropdown>
         ${this._renderFab("fab")}
@@ -325,7 +337,7 @@ export class SwitchManagerIndex extends LitElement {
                     <div class="name">${this._renderName(item)}</div>
                     ${item.enabled || this.narrow
                       ? nothing
-                      : html`<span>Disabled</span>`}
+                      : html`<span>${t("common.disabled")}</span>`}
                     <div @click=${stopPropagation}>
                       ${this._renderMenu(item)}
                     </div>
@@ -341,7 +353,7 @@ export class SwitchManagerIndex extends LitElement {
   private _renderHelpButton() {
     return html`<ha-icon-button
       .path=${mdiHelpCircleOutline}
-      .label=${"Help"}
+      .label=${t("common.help")}
       @click=${this._showHelp}
     ></ha-icon-button>`;
   }
@@ -349,7 +361,7 @@ export class SwitchManagerIndex extends LitElement {
   private _renderFab(slot?: string) {
     return html`<switch-manager-fab
       slot=${slot ?? nothing}
-      label="Add Switch"
+      label=${t("list.add")}
       .path=${mdiPlus}
       @click=${this._showBlueprintDialog}
     ></switch-manager-fab>`;
@@ -377,6 +389,7 @@ export class SwitchManagerIndex extends LitElement {
         type: wsType("configs"),
       });
       if (request !== this._request) return;
+      this._configs = res.configs;
       this._data = toListItems(res.configs);
       this._loaded = true;
     } catch (e: any) {
@@ -411,7 +424,7 @@ export class SwitchManagerIndex extends LitElement {
       showToast(this, e.message);
       return false;
     }
-    showToast(this, `Switch ${enabled ? "Enabled" : "Disabled"}`);
+    showToast(this, t(enabled ? "list.switch_enabled" : "list.switch_disabled"));
     await this._populateSwitches();
     return true;
   }
@@ -463,7 +476,7 @@ export class SwitchManagerIndex extends LitElement {
         type: wsType("config/duplicate"),
         config_id: switchId,
       });
-      showToast(this, "Switch Duplicated");
+      showToast(this, t("list.duplicated"));
       navigate(navigateTo(`edit/${res.config_id}`));
     } catch (e: any) {
       showToast(this, e.message);
@@ -480,13 +493,15 @@ export class SwitchManagerIndex extends LitElement {
       "switch-manager-dialog-confirm",
       () => import("./dialogs/confirm"),
       {
-        title: single ? "Delete switch?" : `Delete ${items.length} switches?`,
+        title: single
+          ? t("delete.title")
+          : t("delete.title_many", { count: items.length }),
         text: single
-          ? `${items[0].name} will be permanently deleted.`
-          : "These switches will be permanently deleted:",
+          ? t("delete.text", { name: items[0].name })
+          : t("delete.text_many"),
         items: single ? undefined : items.map((item) => item.name),
-        confirmText: "Delete",
-        dismissText: "Cancel",
+        confirmText: t("common.delete"),
+        dismissText: t("common.cancel"),
         confirm: () => this._delete(items),
         confirmation: true,
         destructive: true,
