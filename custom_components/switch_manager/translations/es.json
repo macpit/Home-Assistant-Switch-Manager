@@ -1,0 +1,202 @@
+{
+  "issues": {
+    "mismatch": {
+      "title": "El interruptor y el blueprint no coinciden en {name}",
+      "description": "Este problema no se puede resolver automáticamente. Haz clic en «Más información» para ir directamente a la página de edición y corregirlo"
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Recargar",
+      "description": "Recarga los blueprints y los interruptores. También detiene las secuencias en ejecución"
+    },
+    "set_variables": {
+      "name": "Establecer variables del interruptor",
+      "description": "Establece dinámicamente las variables de un interruptor",
+      "fields": {
+        "switch_id": {
+          "name": "ID del interruptor",
+          "description": "El ID del interruptor. Es el número al final de la dirección de su página de edición."
+        },
+        "variables": {
+          "name": "Variables",
+          "description": "Código YAML de las variables"
+        }
+      }
+    }
+  },
+  "config_panel": {
+    "common": {
+      "actions": "Acciones",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "confirm": "Confirmar",
+      "delete": "Eliminar",
+      "disable": "Deshabilitar",
+      "disabled": "Deshabilitado",
+      "enable": "Habilitar",
+      "enabled": "Habilitado",
+      "help": "Ayuda",
+      "loading": "Cargando…",
+      "menu": "Menú",
+      "name": "Nombre",
+      "ok": "Aceptar",
+      "save": "Guardar"
+    },
+    "list": {
+      "add": "Añadir interruptor",
+      "duplicate": "Duplicar",
+      "duplicated": "Interruptor duplicado",
+      "empty": "No hay interruptores configurados",
+      "image": "Imagen",
+      "no_matches": "No hay resultados",
+      "search": "Buscar interruptores",
+      "service": "Servicio",
+      "state": "Estado",
+      "type": "Tipo",
+      "switch_enabled": "Interruptor habilitado",
+      "switch_disabled": "Interruptor deshabilitado"
+    },
+    "bulk": {
+      "enabled": "Interruptores habilitados: {count}",
+      "disabled": "Interruptores deshabilitados: {count}",
+      "deleted": "Interruptores eliminados: {count}",
+      "enabled_failed": "No se pudieron habilitar {failed} de {count}: {names}",
+      "disabled_failed": "No se pudieron deshabilitar {failed} de {count}: {names}",
+      "deleted_failed": "No se pudieron eliminar {failed} de {count}: {names}"
+    },
+    "delete": {
+      "title": "¿Eliminar el interruptor?",
+      "title_many": "¿Eliminar {count} interruptores?",
+      "text": "{name} se eliminará de forma permanente.",
+      "text_many": "Estos interruptores se eliminarán de forma permanente:"
+    },
+    "editor": {
+      "button_pressed": "Botón pulsado",
+      "copy_from": "Copiar de",
+      "debug": "Depuración",
+      "debug_disabled": "Depuración deshabilitada",
+      "debug_enabled": "Depuración habilitada. Consulta la consola del navegador",
+      "fix": "Corregir",
+      "identifier": "Identificador",
+      "interval": "Intervalo (ms)",
+      "is_disabled": "El interruptor está deshabilitado",
+      "mismatch_fixed": "Discrepancia corregida",
+      "mode": "Modo",
+      "new_switch": "Nuevo interruptor",
+      "rename": "Renombrar",
+      "repeat_until": "Repetir hasta: {action}",
+      "repeat_help": "Ejecuta la secuencia una y otra vez hasta que se suelta este botón. La variable repeat_count (0, 1, 2, …) cuenta las ejecuciones.",
+      "rotate": "Girar",
+      "saved": "Interruptor guardado",
+      "sequence": "Secuencia",
+      "variables": "Variables",
+      "visual_editor": "Editor visual",
+      "yaml_editor": "Editor YAML"
+    },
+    "rename": {
+      "title": "Renombrar interruptor"
+    },
+    "copy": {
+      "none": "No hay otros interruptores con este blueprint.",
+      "variables": "Copiar variables"
+    },
+    "help": {
+      "text": "Configura lo que hacen los botones de tus mandos e interruptores de pared. Cada interruptor se basa en un blueprint para su modelo, así que todas sus acciones están en un solo lugar en vez de en automatizaciones separadas.",
+      "documentation": "Documentación",
+      "version": "Versión {version}"
+    },
+    "blueprints": {
+      "title": "Seleccionar blueprint",
+      "search": "Buscar",
+      "all": "Todos ({count})"
+    },
+    "identifier": {
+      "title": "Identificador del interruptor",
+      "required": "Un interruptor necesita un identificador antes de poder guardarse. Pulsa un botón del interruptor y elígelo en la lista de abajo, o escribe el identificador a mano.",
+      "missing": "Introduce un identificador, o pulsa un botón del interruptor y selecciónalo abajo.",
+      "device_hint": "El identificador es el ID de dispositivo del mando en Home Assistant; se usan sus entidades de evento.",
+      "devices": "Dispositivos",
+      "mqtt_topics": "Descubrimiento MQTT:",
+      "mqtt_tool": "Herramienta MQTT",
+      "esphome_events": "Eventos de ESPHome:",
+      "event_type": "Tipo de evento:",
+      "event_tool": "Herramienta de eventos",
+      "listening": "Pulsa un botón de tu interruptor para detectar automáticamente su identificador…"
+    },
+    "zigbee2mqtt": {
+      "loading": "Buscando instancias de Zigbee2MQTT…",
+      "instance": "Instancia de Zigbee2MQTT",
+      "all": "Todas ({count} encontradas)",
+      "default": "Predeterminado ({topic})",
+      "custom": "Topic base personalizado…",
+      "custom_placeholder": "Topic base, p. ej. zigbee2mqtt",
+      "none": "No se ha detectado ninguna instancia de Zigbee2MQTT en el broker (ningún mensaje retenido en {topic}). Se usa el topic predeterminado del blueprint; elige el topic base personalizado si el tuyo es distinto."
+    },
+    "error": {
+      "blueprint_not_loaded": "El blueprint {blueprint} no está cargado, revisa los registros",
+      "buttons_mismatch": "Los botones de este interruptor no coinciden con el blueprint {blueprint}",
+      "actions_mismatch": "Las acciones de este interruptor no coinciden con el blueprint {blueprint}"
+    },
+    "action": {
+      "both_hold": "pulsación larga (ambos)",
+      "both_init": "inicio (ambos)",
+      "both_press": "pulsación (ambos)",
+      "brightness_step_down": "bajar brillo un paso",
+      "brightness_step_up": "subir brillo un paso",
+      "color_temperature_step_down": "bajar temperatura de color un paso",
+      "color_temperature_step_up": "subir temperatura de color un paso",
+      "double_press": "doble pulsación",
+      "either_hold": "pulsación larga (uno de los dos)",
+      "fast": "rápido",
+      "hold": "pulsación larga",
+      "hold_1s": "pulsación larga (1 s)",
+      "hold_released": "pulsación larga (soltado)",
+      "hold_step_down": "pulsación larga (bajar un paso)",
+      "hold_step_up": "pulsación larga (subir un paso)",
+      "hue_move": "cambio de tono",
+      "hue_stop": "parada de tono",
+      "init": "inicio",
+      "long": "larga",
+      "long_press": "pulsación larga",
+      "motion": "movimiento",
+      "off": "apagado",
+      "on": "encendido",
+      "person": "persona",
+      "press": "pulsación",
+      "press_delayed": "pulsación (retardada)",
+      "press_off": "pulsación (apagado)",
+      "press_on": "pulsación (encendido)",
+      "press_2x_hold_released": "pulsación 2x (pulsación larga soltada)",
+      "press_3x_hold_released": "pulsación 3x (pulsación larga soltada)",
+      "press_many_times": "pulsaciones repetidas",
+      "release": "soltar",
+      "released": "soltado",
+      "repeat": "repetición",
+      "rotate": "giro",
+      "rotate_stopped": "giro (detenido)",
+      "rotate_anti_clockwise_start": "giro antihorario (inicio)",
+      "rotate_anti_clockwise_stop": "giro antihorario (fin)",
+      "rotate_clockwise_start": "giro horario (inicio)",
+      "rotate_clockwise_stop": "giro horario (fin)",
+      "rotate_left": "giro a la izquierda",
+      "rotate_left_pressed": "giro a la izquierda (pulsado)",
+      "rotate_right": "giro a la derecha",
+      "rotate_right_pressed": "giro a la derecha (pulsado)",
+      "saturation_move": "cambio de saturación",
+      "shake": "sacudida",
+      "single_press": "pulsación simple",
+      "slow": "lento",
+      "start": "comienzo",
+      "step": "paso",
+      "step_down": "bajar un paso",
+      "step_up": "subir un paso",
+      "swipe_left": "deslizar a la izquierda",
+      "swipe_right": "deslizar a la derecha",
+      "toggle": "alternar",
+      "toggle_s1": "alternar s1",
+      "toggle_s2": "alternar s2"
+    },
+    "action_repeated": "{action} {times}x"
+  }
+}

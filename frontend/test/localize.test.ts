@@ -144,7 +144,7 @@ describe.each(files)("translations/%s", (file) => {
   });
 });
 
-it.each(["de.json", "it.json"])("%s is complete", (file) => {
-  const texts = read(file);
+it.each(["de", "es", "fr", "it", "nl", "pl"])("%s is complete", (language) => {
+  const texts = read(`${language}.json`);
   expect(Object.keys(english).filter((key) => !(key in texts))).toEqual([]);
 });

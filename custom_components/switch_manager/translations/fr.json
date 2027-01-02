@@ -1,0 +1,202 @@
+{
+  "issues": {
+    "mismatch": {
+      "title": "L'interrupteur et le blueprint ne correspondent pas pour {name}",
+      "description": "Ce problème ne peut pas être résolu automatiquement. Cliquez sur « En savoir plus » pour ouvrir directement la page de modification et le corriger"
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Recharger",
+      "description": "Recharge les blueprints et les interrupteurs. Les séquences en cours sont également arrêtées"
+    },
+    "set_variables": {
+      "name": "Définir les variables de l'interrupteur",
+      "description": "Définit dynamiquement les variables d'un interrupteur",
+      "fields": {
+        "switch_id": {
+          "name": "ID de l'interrupteur",
+          "description": "L'ID de l'interrupteur. C'est le numéro à la fin de l'adresse de sa page de modification."
+        },
+        "variables": {
+          "name": "Variables",
+          "description": "Code YAML des variables"
+        }
+      }
+    }
+  },
+  "config_panel": {
+    "common": {
+      "actions": "Actions",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "confirm": "Confirmer",
+      "delete": "Supprimer",
+      "disable": "Désactiver",
+      "disabled": "Désactivé",
+      "enable": "Activer",
+      "enabled": "Activé",
+      "help": "Aide",
+      "loading": "Chargement…",
+      "menu": "Menu",
+      "name": "Nom",
+      "ok": "OK",
+      "save": "Enregistrer"
+    },
+    "list": {
+      "add": "Ajouter un interrupteur",
+      "duplicate": "Dupliquer",
+      "duplicated": "Interrupteur dupliqué",
+      "empty": "Aucun interrupteur configuré",
+      "image": "Image",
+      "no_matches": "Aucun résultat",
+      "search": "Rechercher des interrupteurs",
+      "service": "Service",
+      "state": "État",
+      "type": "Type",
+      "switch_enabled": "Interrupteur activé",
+      "switch_disabled": "Interrupteur désactivé"
+    },
+    "bulk": {
+      "enabled": "Interrupteurs activés : {count}",
+      "disabled": "Interrupteurs désactivés : {count}",
+      "deleted": "Interrupteurs supprimés : {count}",
+      "enabled_failed": "Impossible d'activer {failed} interrupteur(s) sur {count} : {names}",
+      "disabled_failed": "Impossible de désactiver {failed} interrupteur(s) sur {count} : {names}",
+      "deleted_failed": "Impossible de supprimer {failed} interrupteur(s) sur {count} : {names}"
+    },
+    "delete": {
+      "title": "Supprimer l'interrupteur ?",
+      "title_many": "Supprimer {count} interrupteurs ?",
+      "text": "{name} sera définitivement supprimé.",
+      "text_many": "Ces interrupteurs seront définitivement supprimés :"
+    },
+    "editor": {
+      "button_pressed": "Bouton pressé",
+      "copy_from": "Copier depuis",
+      "debug": "Débogage",
+      "debug_disabled": "Débogage désactivé",
+      "debug_enabled": "Débogage activé. Voir la console du navigateur",
+      "fix": "Corriger",
+      "identifier": "Identifiant",
+      "interval": "Intervalle (ms)",
+      "is_disabled": "L'interrupteur est désactivé",
+      "mismatch_fixed": "Incohérence corrigée",
+      "mode": "Mode",
+      "new_switch": "Nouvel interrupteur",
+      "rename": "Renommer",
+      "repeat_until": "Répéter jusqu'à : {action}",
+      "repeat_help": "Exécute la séquence en boucle jusqu'à ce que l'événement de relâchement de ce bouton arrive. La variable repeat_count (0, 1, 2, …) compte les exécutions.",
+      "rotate": "Pivoter",
+      "saved": "Interrupteur enregistré",
+      "sequence": "Séquence",
+      "variables": "Variables",
+      "visual_editor": "Éditeur visuel",
+      "yaml_editor": "Éditeur YAML"
+    },
+    "rename": {
+      "title": "Renommer l'interrupteur"
+    },
+    "copy": {
+      "none": "Aucun autre interrupteur avec ce blueprint.",
+      "variables": "Copier les variables"
+    },
+    "help": {
+      "text": "Configurez ce que font les boutons de vos télécommandes et interrupteurs muraux. Chaque interrupteur repose sur un blueprint pour son modèle : toutes ses actions sont ainsi réunies au même endroit au lieu d'être réparties dans des automatisations séparées.",
+      "documentation": "Documentation",
+      "version": "Version {version}"
+    },
+    "blueprints": {
+      "title": "Sélectionner un blueprint",
+      "search": "Rechercher",
+      "all": "Tous ({count})"
+    },
+    "identifier": {
+      "title": "Identifiant de l'interrupteur",
+      "required": "Un interrupteur a besoin d'un identifiant avant de pouvoir être enregistré. Appuyez sur un bouton de l'interrupteur et choisissez-le dans la liste ci-dessous, ou saisissez l'identifiant vous-même.",
+      "missing": "Saisissez un identifiant, ou appuyez sur un bouton de l'interrupteur et sélectionnez-le ci-dessous.",
+      "device_hint": "L'identifiant est l'ID d'appareil de la télécommande dans Home Assistant ; ses entités événement sont utilisées.",
+      "devices": "Appareils",
+      "mqtt_topics": "Découverte MQTT :",
+      "mqtt_tool": "Outil MQTT",
+      "esphome_events": "Événements ESPHome :",
+      "event_type": "Type d'événement :",
+      "event_tool": "Outil d'événements",
+      "listening": "Appuyez sur un bouton de votre interrupteur pour détecter automatiquement son identifiant…"
+    },
+    "zigbee2mqtt": {
+      "loading": "Recherche d'instances Zigbee2MQTT…",
+      "instance": "Instance Zigbee2MQTT",
+      "all": "Toutes ({count} trouvées)",
+      "default": "Par défaut ({topic})",
+      "custom": "Topic de base personnalisé…",
+      "custom_placeholder": "Topic de base, p. ex. zigbee2mqtt",
+      "none": "Aucune instance Zigbee2MQTT détectée sur le broker (aucun message conservé sur {topic}). Le topic par défaut du blueprint est utilisé ; choisissez le topic de base personnalisé si le vôtre est différent."
+    },
+    "error": {
+      "blueprint_not_loaded": "Le blueprint {blueprint} n'est pas chargé, consultez les journaux",
+      "buttons_mismatch": "Les boutons de cet interrupteur ne correspondent pas au blueprint {blueprint}",
+      "actions_mismatch": "Les actions de cet interrupteur ne correspondent pas au blueprint {blueprint}"
+    },
+    "action": {
+      "both_hold": "appui long (les deux)",
+      "both_init": "début (les deux)",
+      "both_press": "appui (les deux)",
+      "brightness_step_down": "luminosité un cran moins",
+      "brightness_step_up": "luminosité un cran plus",
+      "color_temperature_step_down": "température de couleur un cran moins",
+      "color_temperature_step_up": "température de couleur un cran plus",
+      "double_press": "double appui",
+      "either_hold": "appui long (l'un des deux)",
+      "fast": "rapide",
+      "hold": "appui long",
+      "hold_1s": "appui long (1 s)",
+      "hold_released": "appui long (relâché)",
+      "hold_step_down": "appui long (un cran moins)",
+      "hold_step_up": "appui long (un cran plus)",
+      "hue_move": "variation de teinte",
+      "hue_stop": "arrêt de teinte",
+      "init": "début",
+      "long": "long",
+      "long_press": "appui long",
+      "motion": "mouvement",
+      "off": "éteint",
+      "on": "allumé",
+      "person": "personne",
+      "press": "appui",
+      "press_delayed": "appui (retardé)",
+      "press_off": "appui (éteint)",
+      "press_on": "appui (allumé)",
+      "press_2x_hold_released": "appui 2x (appui long relâché)",
+      "press_3x_hold_released": "appui 3x (appui long relâché)",
+      "press_many_times": "appuis répétés",
+      "release": "relâchement",
+      "released": "relâché",
+      "repeat": "répétition",
+      "rotate": "rotation",
+      "rotate_stopped": "rotation (arrêtée)",
+      "rotate_anti_clockwise_start": "rotation antihoraire (début)",
+      "rotate_anti_clockwise_stop": "rotation antihoraire (fin)",
+      "rotate_clockwise_start": "rotation horaire (début)",
+      "rotate_clockwise_stop": "rotation horaire (fin)",
+      "rotate_left": "rotation à gauche",
+      "rotate_left_pressed": "rotation à gauche (enfoncé)",
+      "rotate_right": "rotation à droite",
+      "rotate_right_pressed": "rotation à droite (enfoncé)",
+      "saturation_move": "variation de saturation",
+      "shake": "secousse",
+      "single_press": "appui simple",
+      "slow": "lent",
+      "start": "démarrage",
+      "step": "cran",
+      "step_down": "un cran moins",
+      "step_up": "un cran plus",
+      "swipe_left": "balayage à gauche",
+      "swipe_right": "balayage à droite",
+      "toggle": "basculer",
+      "toggle_s1": "basculer s1",
+      "toggle_s2": "basculer s2"
+    },
+    "action_repeated": "{action} {times}x"
+  }
+}

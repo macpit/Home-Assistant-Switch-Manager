@@ -1,0 +1,202 @@
+{
+  "issues": {
+    "mismatch": {
+      "title": "Schakelaar en blueprint komen niet overeen voor {name}",
+      "description": "Dit probleem kan niet automatisch worden opgelost. Klik op 'Meer informatie' om direct naar de bewerkpagina te gaan en het daar op te lossen"
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Herladen",
+      "description": "Herlaadt blueprints en schakelaars. Lopende reeksen worden hierbij ook gestopt"
+    },
+    "set_variables": {
+      "name": "Schakelaarvariabelen instellen",
+      "description": "Stelt variabelen van een schakelaar dynamisch in",
+      "fields": {
+        "switch_id": {
+          "name": "Schakelaar-ID",
+          "description": "De ID van de schakelaar. Dit is het nummer aan het einde van het adres van de bewerkpagina."
+        },
+        "variables": {
+          "name": "Variabelen",
+          "description": "YAML-code van de variabelen"
+        }
+      }
+    }
+  },
+  "config_panel": {
+    "common": {
+      "actions": "Acties",
+      "cancel": "Annuleren",
+      "close": "Sluiten",
+      "confirm": "Bevestigen",
+      "delete": "Verwijderen",
+      "disable": "Uitschakelen",
+      "disabled": "Uitgeschakeld",
+      "enable": "Inschakelen",
+      "enabled": "Ingeschakeld",
+      "help": "Help",
+      "loading": "Laden…",
+      "menu": "Menu",
+      "name": "Naam",
+      "ok": "OK",
+      "save": "Opslaan"
+    },
+    "list": {
+      "add": "Schakelaar toevoegen",
+      "duplicate": "Dupliceren",
+      "duplicated": "Schakelaar gedupliceerd",
+      "empty": "Geen schakelaars ingesteld",
+      "image": "Afbeelding",
+      "no_matches": "Geen resultaten",
+      "search": "Schakelaars zoeken",
+      "service": "Dienst",
+      "state": "Status",
+      "type": "Type",
+      "switch_enabled": "Schakelaar ingeschakeld",
+      "switch_disabled": "Schakelaar uitgeschakeld"
+    },
+    "bulk": {
+      "enabled": "Ingeschakelde schakelaars: {count}",
+      "disabled": "Uitgeschakelde schakelaars: {count}",
+      "deleted": "Verwijderde schakelaars: {count}",
+      "enabled_failed": "{failed} van {count} konden niet worden ingeschakeld: {names}",
+      "disabled_failed": "{failed} van {count} konden niet worden uitgeschakeld: {names}",
+      "deleted_failed": "{failed} van {count} konden niet worden verwijderd: {names}"
+    },
+    "delete": {
+      "title": "Schakelaar verwijderen?",
+      "title_many": "{count} schakelaars verwijderen?",
+      "text": "{name} wordt definitief verwijderd.",
+      "text_many": "Deze schakelaars worden definitief verwijderd:"
+    },
+    "editor": {
+      "button_pressed": "Knop ingedrukt",
+      "copy_from": "Kopiëren van",
+      "debug": "Debug",
+      "debug_disabled": "Debug uitgeschakeld",
+      "debug_enabled": "Debug ingeschakeld. Bekijk de ontwikkelaarsconsole",
+      "fix": "Oplossen",
+      "identifier": "Identificatie",
+      "interval": "Interval (ms)",
+      "is_disabled": "Schakelaar is uitgeschakeld",
+      "mismatch_fixed": "Verschil opgelost",
+      "mode": "Modus",
+      "new_switch": "Nieuwe schakelaar",
+      "rename": "Hernoemen",
+      "repeat_until": "Herhalen tot: {action}",
+      "repeat_help": "Voert de reeks steeds opnieuw uit totdat deze knop wordt losgelaten. De variabele repeat_count (0, 1, 2, …) telt de herhalingen.",
+      "rotate": "Draaien",
+      "saved": "Schakelaar opgeslagen",
+      "sequence": "Reeks",
+      "variables": "Variabelen",
+      "visual_editor": "Visuele editor",
+      "yaml_editor": "YAML-editor"
+    },
+    "rename": {
+      "title": "Schakelaar hernoemen"
+    },
+    "copy": {
+      "none": "Geen andere schakelaars met deze blueprint gevonden.",
+      "variables": "Variabelen kopiëren"
+    },
+    "help": {
+      "text": "Stel in wat de knoppen van je afstandsbedieningen en wandschakelaars doen. Elke schakelaar is gebaseerd op een blueprint voor zijn model, zodat al zijn acties op één plek staan in plaats van in losse automatiseringen.",
+      "documentation": "Documentatie",
+      "version": "Versie {version}"
+    },
+    "blueprints": {
+      "title": "Blueprint selecteren",
+      "search": "Zoeken",
+      "all": "Alle ({count})"
+    },
+    "identifier": {
+      "title": "Identificatie van de schakelaar",
+      "required": "Een schakelaar heeft een identificatie nodig voordat hij kan worden opgeslagen. Druk op een knop van de schakelaar en kies hem in de lijst hieronder, of typ de identificatie zelf.",
+      "missing": "Voer een identificatie in, of druk op een knop van de schakelaar en selecteer hem hieronder.",
+      "device_hint": "De identificatie is de apparaat-ID van de afstandsbediening in Home Assistant; de bijbehorende event-entiteiten worden gebruikt.",
+      "devices": "Apparaten",
+      "mqtt_topics": "MQTT-detectie:",
+      "mqtt_tool": "MQTT-hulpmiddel",
+      "esphome_events": "ESPHome-events:",
+      "event_type": "Eventtype:",
+      "event_tool": "Event-hulpmiddel",
+      "listening": "Druk op een knop van je schakelaar om de identificatie automatisch te vinden…"
+    },
+    "zigbee2mqtt": {
+      "loading": "Zoeken naar Zigbee2MQTT-instanties…",
+      "instance": "Zigbee2MQTT-instantie",
+      "all": "Alle ({count} gevonden)",
+      "default": "Standaard ({topic})",
+      "custom": "Eigen basistopic…",
+      "custom_placeholder": "Basistopic, bijv. zigbee2mqtt",
+      "none": "Geen Zigbee2MQTT-instantie gevonden op de broker (geen bewaard bericht op {topic}). Het standaardtopic van de blueprint wordt gebruikt; kies het eigen basistopic als dat van jou anders is."
+    },
+    "error": {
+      "blueprint_not_loaded": "Blueprint {blueprint} is niet geladen, bekijk de logboeken",
+      "buttons_mismatch": "De knoppen van deze schakelaar komen niet overeen met blueprint {blueprint}",
+      "actions_mismatch": "De acties van deze schakelaar komen niet overeen met blueprint {blueprint}"
+    },
+    "action": {
+      "both_hold": "beide vasthouden",
+      "both_init": "beide begin",
+      "both_press": "beide indrukken",
+      "brightness_step_down": "helderheid stap omlaag",
+      "brightness_step_up": "helderheid stap omhoog",
+      "color_temperature_step_down": "kleurtemperatuur stap omlaag",
+      "color_temperature_step_up": "kleurtemperatuur stap omhoog",
+      "double_press": "dubbel indrukken",
+      "either_hold": "een van beide vasthouden",
+      "fast": "snel",
+      "hold": "vasthouden",
+      "hold_1s": "vasthouden (1 s)",
+      "hold_released": "vasthouden (losgelaten)",
+      "hold_step_down": "vasthouden (stap omlaag)",
+      "hold_step_up": "vasthouden (stap omhoog)",
+      "hue_move": "tint wijzigen",
+      "hue_stop": "tint stop",
+      "init": "begin",
+      "long": "lang",
+      "long_press": "lang indrukken",
+      "motion": "beweging",
+      "off": "uit",
+      "on": "aan",
+      "person": "persoon",
+      "press": "indrukken",
+      "press_delayed": "indrukken (vertraagd)",
+      "press_off": "indrukken (uit)",
+      "press_on": "indrukken (aan)",
+      "press_2x_hold_released": "2x indrukken (vasthouden losgelaten)",
+      "press_3x_hold_released": "3x indrukken (vasthouden losgelaten)",
+      "press_many_times": "meermaals indrukken",
+      "release": "loslaten",
+      "released": "losgelaten",
+      "repeat": "herhalen",
+      "rotate": "draaien",
+      "rotate_stopped": "draaien (gestopt)",
+      "rotate_anti_clockwise_start": "linksom draaien start",
+      "rotate_anti_clockwise_stop": "linksom draaien stop",
+      "rotate_clockwise_start": "rechtsom draaien start",
+      "rotate_clockwise_stop": "rechtsom draaien stop",
+      "rotate_left": "naar links draaien",
+      "rotate_left_pressed": "naar links draaien (ingedrukt)",
+      "rotate_right": "naar rechts draaien",
+      "rotate_right_pressed": "naar rechts draaien (ingedrukt)",
+      "saturation_move": "verzadiging wijzigen",
+      "shake": "schudden",
+      "single_press": "enkel indrukken",
+      "slow": "langzaam",
+      "start": "start",
+      "step": "stap",
+      "step_down": "stap omlaag",
+      "step_up": "stap omhoog",
+      "swipe_left": "naar links vegen",
+      "swipe_right": "naar rechts vegen",
+      "toggle": "omschakelen",
+      "toggle_s1": "s1 omschakelen",
+      "toggle_s2": "s2 omschakelen"
+    },
+    "action_repeated": "{times}x {action}"
+  }
+}
