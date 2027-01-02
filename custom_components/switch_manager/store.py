@@ -92,6 +92,20 @@ class SwitchManagerStore:
             return '0'            
         return str( int(list(self.data.managed_switches.keys())[-1]) + 1 );
             
+    async def set_enabled( self, _id: str, enabled: bool ):
+        """Change nothing but the flag.
+
+        A switch whose blueprint is missing has no buttons in memory, so storing all of
+        it would wipe the sequences the user configured.
+        """
+        config = self.data.managed_switches[_id]
+        # A plain dict as loaded from disk, or an object once saved in this run
+        if isinstance(config, dict):
+            config['enabled'] = enabled
+        else:
+            config.enabled = enabled
+        await self.updated()
+
     async def set_managed_switch( self, config_data: ManagedSwitchConfig ):        
         config = self.data.managed_switches.get(int(config_data.id), SwitchManagerManagedSwitchData())
         config.set_from_managed_switch_config( config_data )

@@ -190,7 +190,7 @@ async def async_setup_connections( hass ):
         config.setEnabled( msg['enabled'] )
         await config.start()
 
-        await store.set_managed_switch( config )
+        await store.set_enabled( config.id, config.enabled )
 
         connection.send_result(msg['id'], {
             "switch_id": config.id,
