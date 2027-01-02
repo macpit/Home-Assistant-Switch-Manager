@@ -1,0 +1,218 @@
+{
+  "config_panel": {
+    "panel": {
+      "title": "Switch Manager"
+    },
+    "common": {
+      "actions": "Azioni",
+      "cancel": "Annulla",
+      "close": "Chiudi",
+      "delete": "Elimina",
+      "disable": "Disabilita",
+      "enable": "Abilita",
+      "loading": "Caricamento…",
+      "menu": "Menu",
+      "name": "Nome",
+      "new_switch": "Nuovo switch",
+      "ok": "OK",
+      "save": "Salva",
+      "search": "Cerca"
+    },
+    "state": {
+      "enabled": "Abilitato",
+      "disabled": "Disabilitato"
+    },
+    "list": {
+      "column": {
+        "actions": "Azioni",
+        "image": "Immagine",
+        "name": "Nome",
+        "service": "Servizio",
+        "state": "Stato",
+        "type": "Tipo"
+      },
+      "add": "Aggiungi switch",
+      "duplicate": "Duplica",
+      "empty": "Nessuno switch configurato",
+      "help": "Aiuto",
+      "no_matches": "Nessun risultato",
+      "search": "Cerca switch",
+      "delete_one": {
+        "title": "Eliminare lo switch?",
+        "text": "{name} verrà eliminato definitivamente."
+      },
+      "delete_many": {
+        "title": "Eliminare {count} switch?",
+        "text": "Questi switch verranno eliminati definitivamente:"
+      }
+    },
+    "toast": {
+      "enabled": "Switch abilitato",
+      "disabled": "Switch disabilitato",
+      "duplicated": "Switch duplicato",
+      "saved": "Switch salvato",
+      "button_pressed": "Pulsante premuto",
+      "mismatch_fixed": "Incongruenza risolta",
+      "debug_enabled": "Debug abilitato. Apri la console del browser",
+      "debug_disabled": "Debug disabilitato"
+    },
+    "bulk": {
+      "enabled_one": "{count} switch abilitato",
+      "enabled_other": "{count} switch abilitati",
+      "disabled_one": "{count} switch disabilitato",
+      "disabled_other": "{count} switch disabilitati",
+      "deleted_one": "{count} switch eliminato",
+      "deleted_other": "{count} switch eliminati",
+      "failed": {
+        "enabled_one": "Impossibile abilitare {failed} switch su {count}: {names}",
+        "enabled_other": "Impossibile abilitare {failed} switch su {count}: {names}",
+        "disabled_one": "Impossibile disabilitare {failed} switch su {count}: {names}",
+        "disabled_other": "Impossibile disabilitare {failed} switch su {count}: {names}",
+        "deleted_one": "Impossibile eliminare {failed} switch su {count}: {names}",
+        "deleted_other": "Impossibile eliminare {failed} switch su {count}: {names}"
+      }
+    },
+    "editor": {
+      "title": "Switch Manager - {name}",
+      "identifier": "Identificativo",
+      "rename": "Rinomina",
+      "rotate": "Ruota",
+      "variables": "Variabili",
+      "copy_from": "Copia da",
+      "debug": "Debug",
+      "fix": "Correggi",
+      "disabled_alert": "Lo switch è disabilitato",
+      "sequence": "Sequenza",
+      "mode": {
+        "label": "Modalità",
+        "single": "Singolo",
+        "restart": "Riavvia",
+        "queued": "In coda",
+        "parallel": "Parallelo"
+      },
+      "repeat_until": "Ripeti fino a {action}",
+      "repeat_until_hint": "Esegue la sequenza di continuo finché non arriva l'evento di rilascio di questo pulsante. La variabile repeat_count (0, 1, 2, …) conta le esecuzioni.",
+      "release": "rilascio",
+      "loop_interval": "Intervallo (ms)",
+      "visual_editor": "Editor visuale",
+      "yaml_editor": "Editor YAML"
+    },
+    "dialog": {
+      "confirm": {
+        "title": "Conferma"
+      },
+      "help": {
+        "text": "Configura cosa fanno i pulsanti dei tuoi telecomandi e interruttori a muro. Ogni switch si basa su un blueprint per il suo modello, così tutte le sue azioni stanno in un unico posto invece che in automazioni separate.",
+        "documentation": "Documentazione",
+        "version": "Versione {version}"
+      },
+      "rename": {
+        "title": "Rinomina switch"
+      },
+      "variables": {
+        "title": "Variabili"
+      },
+      "copy_from": {
+        "title": "Copia da",
+        "empty": "Nessun altro switch con questo blueprint.",
+        "variables": "Copia le variabili"
+      },
+      "blueprint": {
+        "title": "Seleziona un blueprint",
+        "all": "Tutti ({count})"
+      }
+    },
+    "identifier": {
+      "title": "Identificativo dello switch",
+      "placeholder": "Identificativo",
+      "required": "Uno switch ha bisogno di un identificativo prima di poter essere salvato. Premi un pulsante sullo switch e scegli l'identificativo dall'elenco qui sotto, oppure scrivilo a mano.",
+      "empty_error": "Inserisci un identificativo, oppure premi un pulsante sullo switch e selezionalo qui sotto.",
+      "discovering": "Premi un pulsante sullo switch per rilevarne l'identificativo...",
+      "device_id": "ID dispositivo",
+      "hint": {
+        "event_entity": "L'identificativo è il campo {device_id} del telecomando in Home Assistant; vengono usate le sue entità {event_entities}.",
+        "mqtt_one": "Topic MQTT di discovery: {topics}",
+        "mqtt_other": "Topic MQTT di discovery: {topics}",
+        "esphome": "Eventi ESPHome: {events}",
+        "event_type": "Tipo di evento: {type}"
+      },
+      "link": {
+        "devices": "Dispositivi",
+        "mqtt_tool": "Strumento MQTT",
+        "event_tool": "Strumento eventi"
+      },
+      "z2m": {
+        "loading": "Ricerca delle istanze Zigbee2MQTT...",
+        "instance": "Istanza Zigbee2MQTT",
+        "all": "Tutte ({count} trovate)",
+        "default": "Predefinita ({topic})",
+        "custom": "Base topic personalizzato...",
+        "custom_placeholder": "Base topic, es. zigbee2mqtt",
+        "none": "Nessuna istanza Zigbee2MQTT rilevata sul broker (nessun messaggio retained su {topic}). Resto in ascolto sul valore predefinito del blueprint; scegli \"Base topic personalizzato...\" se il tuo è diverso."
+      }
+    },
+    "action": {
+      "both": "entrambi",
+      "either": "uno dei due",
+      "init": "init",
+      "press": "pressione",
+      "single_press": "pressione singola",
+      "double_press": "doppia pressione",
+      "press_many_times": "pressioni ripetute",
+      "press_delayed": "pressione (ritardata)",
+      "press_on": "pressione (acceso)",
+      "press_off": "pressione (spento)",
+      "press_2x_hold_released": "pressione 2x (rilascio pressione lunga)",
+      "press_3x_hold_released": "pressione 3x (rilascio pressione lunga)",
+      "hold": "pressione lunga",
+      "long": "pressione lunga",
+      "long_press": "pressione lunga",
+      "hold_released": "pressione lunga (rilascio)",
+      "hold_1s": "pressione lunga (1s)",
+      "hold_step_up": "pressione lunga (incremento)",
+      "hold_step_down": "pressione lunga (riduzione)",
+      "release": "rilascio",
+      "released": "rilasciato",
+      "on": "acceso",
+      "off": "spento",
+      "toggle": "commuta",
+      "toggle_s1": "commuta s1",
+      "toggle_s2": "commuta s2",
+      "start": "avvio",
+      "repeat": "ripetizione",
+      "shake": "scuotimento",
+      "motion": "movimento",
+      "person": "persona",
+      "rotate": "rotazione",
+      "rotate_stopped": "rotazione (ferma)",
+      "rotate_left": "rotazione a sinistra",
+      "rotate_right": "rotazione a destra",
+      "rotate_left_pressed": "rotazione a sinistra (premuto)",
+      "rotate_right_pressed": "rotazione a destra (premuto)",
+      "rotate_clockwise_start": "rotazione oraria (inizio)",
+      "rotate_clockwise_stop": "rotazione oraria (fine)",
+      "rotate_anti_clockwise_start": "rotazione antioraria (inizio)",
+      "rotate_anti_clockwise_stop": "rotazione antioraria (fine)",
+      "swipe_left": "scorrimento a sinistra",
+      "swipe_right": "scorrimento a destra",
+      "slow": "lenta",
+      "fast": "veloce",
+      "step": "a scatti",
+      "step_up": "incremento",
+      "step_down": "riduzione",
+      "brightness_step_up": "incremento luminosità",
+      "brightness_step_down": "riduzione luminosità",
+      "color_temperature_step_up": "incremento temperatura colore",
+      "color_temperature_step_down": "riduzione temperatura colore",
+      "hue_move": "spostamento tonalità",
+      "hue_stop": "stop tonalità",
+      "saturation_move": "spostamento saturazione"
+    }
+  },
+  "issues": {
+    "mismatch": {
+      "title": "Switch e blueprint non corrispondono per {name}",
+      "description": "Questo problema non può essere risolto automaticamente. Clicca su Ulteriori informazioni per aprire direttamente la pagina di modifica e correggerlo"
+    }
+  }
+}

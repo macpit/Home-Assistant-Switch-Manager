@@ -107,7 +107,8 @@ export interface SwitchListItem {
   name: string;
   service: string;
   type: string;
-  // "Enabled" / "Disabled", what the state column sorts and groups on
+  // The translated "Enabled" / "Disabled", what the state column sorts and
+  // groups on
   state: string;
   actions: string;
 }

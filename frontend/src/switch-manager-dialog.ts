@@ -4,6 +4,7 @@
 // Action buttons are provided via the "actions" slot as plain <button> elements.
 import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import { t } from "./localize";
 
 const mdiClose =
   "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z";
@@ -42,7 +43,7 @@ export class SwitchManagerDialog extends LitElement {
             <span class="title">${this.heading}</span>
             <ha-icon-button
               .path=${mdiClose}
-              label="Close"
+              label=${t("common.close")}
               @click=${this._close}
             ></ha-icon-button>
           </div>

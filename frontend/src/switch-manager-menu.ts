@@ -8,6 +8,7 @@
 // Browsers without the popover API keep the absolute positioning.
 import { LitElement, html, css, nothing, type PropertyValues } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
+import { t } from "./localize";
 
 const mdiDotsVertical =
   "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
@@ -38,7 +39,8 @@ export function menuPosition(
 @customElement("switch-manager-menu")
 export class SwitchManagerMenu extends LitElement {
   @property() path: string = mdiDotsVertical;
-  @property() label = "Menu";
+  /** Falls back to the translated "Menu" when the caller names none */
+  @property() label = "";
   /** "left" aligns the surface to the trigger's right edge (default), "right" to the left edge */
   @property() align: "left" | "right" = "left";
   @state() private _open = false;
@@ -73,7 +75,7 @@ export class SwitchManagerMenu extends LitElement {
     return html`
       <ha-icon-button
         .path=${this.path}
-        .label=${this.label}
+        .label=${this.label || t("common.menu")}
         @click=${this._toggle}
       ></ha-icon-button>
       <div

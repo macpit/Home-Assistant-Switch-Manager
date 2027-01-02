@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   bulkResult,
   needsEnabledChange,
@@ -6,7 +6,7 @@ import {
   runForEach,
   toListItems,
 } from "../src/switch-list";
-import { byId, config } from "./fixtures";
+import { byId, config, speak } from "./fixtures";
 
 describe("toListItems", () => {
   it("maps a switch to a row", () => {
@@ -131,6 +131,27 @@ describe("bulkResult", () => {
   it("names what failed", () => {
     expect(bulkResult("deleted", 2, [rows[1]])).toBe(
       "1 of 2 switches could not be deleted: B"
+    );
+  });
+});
+
+describe("in Home Assistant's language", () => {
+  afterEach(() => speak("en"));
+
+  it("translates the state the column sorts on", async () => {
+    await speak("it");
+    expect(toListItems(byId(config("1", "A", false)))[0].state).toBe(
+      "Disabilitato"
+    );
+  });
+
+  it("translates what a bulk action reports", async () => {
+    await speak("it");
+    const rows = toListItems(byId(config("1", "A"), config("2", "B")));
+    expect(bulkResult("deleted", 1, [])).toBe("1 switch eliminato");
+    expect(bulkResult("enabled", 2, [])).toBe("2 switch abilitati");
+    expect(bulkResult("deleted", 2, [rows[1]])).toBe(
+      "Impossibile eliminare 1 switch su 2: B"
     );
   });
 });
