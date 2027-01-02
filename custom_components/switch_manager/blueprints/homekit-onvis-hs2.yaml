@@ -1,0 +1,100 @@
+name: Onvis HS2 Smart Button (5 Button)
+service: HomeKit
+event_type: event_entity
+identifier_key: device_id
+info: >-
+  Onvis HS2 added through HomeKit Controller (Thread). Button 1 is the centre key, buttons
+  2-5 are the corner keys counted by their dots: 2 = bottom right, 3 = bottom left,
+  4 = top left, 5 = top right. The device reports no release after a hold, so there is no
+  hold (released) action and no repeat until release.
+conditions:
+  - key: platform
+    value: homekit_controller
+buttons:
+  - x: 252
+    y: 247
+    width: 72
+    conditions:
+      - key: entity_index
+        value: 0
+    actions:
+      - title: press
+        conditions:
+          - key: event_type
+            value: single_press
+      - title: press 2x
+        conditions:
+          - key: event_type
+            value: double_press
+      - title: hold
+        conditions:
+          - key: event_type
+            value: long_press
+  - d: "M 324 247 H 483 V 415 A 60 60 0 0 1 423 475 H 252 V 319 A 72 72 0 0 0 324 247 Z"
+    conditions:
+      - key: entity_index
+        value: 1
+    actions:
+      - title: press
+        conditions:
+          - key: event_type
+            value: single_press
+      - title: press 2x
+        conditions:
+          - key: event_type
+            value: double_press
+      - title: hold
+        conditions:
+          - key: event_type
+            value: long_press
+  - d: "M 180 247 H 21 V 415 A 60 60 0 0 0 81 475 H 252 V 319 A 72 72 0 0 1 180 247 Z"
+    conditions:
+      - key: entity_index
+        value: 2
+    actions:
+      - title: press
+        conditions:
+          - key: event_type
+            value: single_press
+      - title: press 2x
+        conditions:
+          - key: event_type
+            value: double_press
+      - title: hold
+        conditions:
+          - key: event_type
+            value: long_press
+  - d: "M 180 247 H 21 V 82 A 60 60 0 0 1 81 22 H 252 V 175 A 72 72 0 0 0 180 247 Z"
+    conditions:
+      - key: entity_index
+        value: 3
+    actions:
+      - title: press
+        conditions:
+          - key: event_type
+            value: single_press
+      - title: press 2x
+        conditions:
+          - key: event_type
+            value: double_press
+      - title: hold
+        conditions:
+          - key: event_type
+            value: long_press
+  - d: "M 324 247 H 483 V 82 A 60 60 0 0 0 423 22 H 252 V 175 A 72 72 0 0 1 324 247 Z"
+    conditions:
+      - key: entity_index
+        value: 4
+    actions:
+      - title: press
+        conditions:
+          - key: event_type
+            value: single_press
+      - title: press 2x
+        conditions:
+          - key: event_type
+            value: double_press
+      - title: hold
+        conditions:
+          - key: event_type
+            value: long_press

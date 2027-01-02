@@ -8,10 +8,10 @@ info: >-
   dual_push_button in Zigbee2MQTT - in the single_* modes the device reports every
   press as the left channel.
 buttons:
-  - x: 112
-    y: 140
-    width: 88
-    height: 88
+  - x: 66
+    y: 70
+    width: 164
+    height: 310
     actions:
       - title: init
         conditions:
@@ -30,10 +30,7 @@ buttons:
           - key: payload
             value: left_hold_release
 
-  - x: 112
-    y: 270
-    width: 88
-    height: 88
+  - d: "M 232 70 H 394 V 311 H 295 V 380 H 232 Z"
     actions:
       - title: init
         conditions:

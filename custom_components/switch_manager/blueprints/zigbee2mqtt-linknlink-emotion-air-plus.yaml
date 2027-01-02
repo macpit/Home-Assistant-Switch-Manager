@@ -2,25 +2,18 @@ name: LinknLink eMotion Air Plus
 service: Zigbee2MQTT
 event_type: mqtt
 mqtt_topic_format: zigbee2mqtt/+
+info: >-
+  Zigbee2MQTT 2.14.2 renamed the actions of this device (e.g. toggle became single).
+  Both the old and the new names are supported.
 buttons:
   - actions:
       - title: press
-        conditions:
-          - key: 'action'
-            value: 'toggle'
+        conditions: "{{ data.action in ['single', 'toggle'] }}"
       - title: press 2x
-        conditions:
-          - key: 'action'
-            value: 'on'
+        conditions: "{{ data.action in ['double', 'on'] }}"
       - title: press 3x
-        conditions:
-          - key: 'action'
-            value: 'off'
+        conditions: "{{ data.action in ['triple', 'off'] }}"
       - title: hold
-        conditions:
-          - key: 'action'
-            value: 'brightness_move_up'
+        conditions: "{{ data.action in ['hold', 'brightness_move_up'] }}"
       - title: hold (released)
-        conditions:
-          - key: 'action'
-            value: 'brightness_stop'
+        conditions: "{{ data.action in ['release', 'brightness_stop'] }}"
