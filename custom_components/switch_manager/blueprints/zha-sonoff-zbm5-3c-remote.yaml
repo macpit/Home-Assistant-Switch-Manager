@@ -1,0 +1,38 @@
+name: Sonoff ZBM5-3C
+service: ZHA
+event_type: zha_event
+identifier_key: device_id
+buttons:
+  - x: 0
+    y: 0
+    width: 128
+    height: 382
+    actions:
+      - title: press
+        conditions:
+          - key: command
+            value: toggle
+          - key: endpoint_id
+            value: 1
+  - x: 130
+    y: 0
+    width: 118
+    height: 382
+    actions:
+      - title: press
+        conditions:
+          - key: command
+            value: toggle
+          - key: endpoint_id
+            value: 2
+  - x: 251
+    y: 0
+    width: 126
+    height: 382
+    actions:
+      - title: press
+        conditions:
+          - key: command
+            value: toggle
+          - key: endpoint_id
+            value: 3
