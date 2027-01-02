@@ -7,20 +7,20 @@ buttons:
       - title: press
         conditions:
           - key: 'action'
-            value: 'toggle'
+            value: 'single'
       - title: press 2x
         conditions:
           - key: 'action'
-            value: 'on'
+            value: 'double'
       - title: press 3x
         conditions:
           - key: 'action'
-            value: 'off'
+            value: 'triple'
       - title: hold
         conditions:
           - key: 'action'
-            value: 'brightness_move_up'
+            value: 'hold'
       - title: hold (released)
         conditions:
           - key: 'action'
-            value: 'brightness_stop'
+            value: 'release'
