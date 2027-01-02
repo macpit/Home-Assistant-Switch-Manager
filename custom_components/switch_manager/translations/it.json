@@ -117,7 +117,7 @@
       "missing": "Inserisci un identificativo, oppure premi un pulsante sullo switch e selezionalo qui sotto.",
       "device_hint": "L'identificativo è l'ID dispositivo del telecomando in Home Assistant; vengono usate le sue entità evento.",
       "devices": "Dispositivi",
-      "mqtt_topics": "Topic MQTT di discovery:",
+      "mqtt_topics": "Discovery MQTT:",
       "mqtt_tool": "Strumento MQTT",
       "esphome_events": "Eventi ESPHome:",
       "event_type": "Tipo di evento:",
@@ -131,7 +131,7 @@
       "default": "Predefinita ({topic})",
       "custom": "Base topic personalizzato...",
       "custom_placeholder": "Base topic, es. zigbee2mqtt",
-      "none": "Nessuna istanza Zigbee2MQTT rilevata sul broker (nessun messaggio retained su {topic}). Resto in ascolto sul valore predefinito del blueprint; scegli il base topic personalizzato se il tuo è diverso."
+      "none": "Nessuna istanza Zigbee2MQTT rilevata sul broker (nessun messaggio retained su {topic}). In ascolto sul valore predefinito del blueprint; scegli il base topic personalizzato se il tuo è diverso."
     },
     "error": {
       "blueprint_not_loaded": "Il blueprint {blueprint} non è caricato, controlla i log",
@@ -188,14 +188,14 @@
       "single_press": "pressione singola",
       "slow": "lenta",
       "start": "avvio",
-      "step": "a scatti",
+      "step": "scatto",
       "step_down": "riduzione",
       "step_up": "incremento",
       "swipe_left": "scorrimento a sinistra",
       "swipe_right": "scorrimento a destra",
-      "toggle": "commuta",
-      "toggle_s1": "commuta s1",
-      "toggle_s2": "commuta s2"
+      "toggle": "commutazione",
+      "toggle_s1": "commutazione s1",
+      "toggle_s2": "commutazione s2"
     },
     "action_repeated": "{action} {times}x"
   }
