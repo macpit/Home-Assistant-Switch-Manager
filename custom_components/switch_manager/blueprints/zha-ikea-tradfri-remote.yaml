@@ -23,6 +23,10 @@ buttons:
         conditions:
           - key: command
             value: move_with_on_off
+      - title: hold (released)
+        conditions:
+          - key: command
+            value: stop_with_on_off
   - d: "M 116.5769 319.7494 L 49.4439 364.8817 A 226.7172 226.7172 0 0 0 235.8341 462.6242 A 226.7172 226.7172 0 0 0 422.0548 364.7697 L 355.1668 319.8028 A 145.9589 145.9589 0 0 1 235.8302 381.8621 A 145.9589 145.9589 0 0 1 116.5743 319.7494 Z"
     actions: # Brightness down
       - title: press
@@ -33,15 +37,23 @@ buttons:
         conditions:
           - key: command
             value: move
+      - title: hold (released)
+        conditions:
+          - key: command
+            value: stop
   - d: "m 46.0653 111.9253 a 226.7172 226.7172 0 0 0 -36.9484 123.9048 a 226.7172 226.7172 0 0 0 37.0422 123.841 l 66.8724 -44.9577 a 145.9589 145.9589 0 0 1 -23.1525 -78.8846 a 145.9589 145.9589 0 0 1 23.2763 -78.8011 z"
     actions: # Arrow left
       - title: press
         conditions: "{{ data.command == 'press' and data.args == [257,13,0] }}"
       - title: hold
         conditions: "{{ data.command == 'hold' and data.args == [3329,0] }}"
+      - title: hold (released)
+        conditions: "{{ data.command == 'release' and data.button_last_state[3] is not none and data.button_last_state[3].action == 1 }}"
   - d: "m 425.5116 112.0556 l -66.8725 44.9565 a 145.9589 145.9589 0 0 1 23.1551 78.8845 a 145.9589 145.9589 0 0 1 -23.2789 78.8012 l 67.09 45.1036 a 226.7172 226.7172 0 0 0 36.9484 -123.9048 a 226.7172 226.7172 0 0 0 -37.0422 -123.841 z"
     actions: # Arrow right
       - title: press
         conditions: "{{ data.command == 'press' and data.args == [256,13,0] }}"
       - title: hold
         conditions: "{{ data.command == 'hold' and data.args == [3328,0] }}"
+      - title: hold (released)
+        conditions: "{{ data.command == 'release' and data.button_last_state[4] is not none and data.button_last_state[4].action == 1 }}"
