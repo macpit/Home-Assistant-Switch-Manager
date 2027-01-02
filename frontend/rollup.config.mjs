@@ -1,5 +1,6 @@
 import resolve from "@rollup/plugin-node-resolve";
 import typescript from "@rollup/plugin-typescript";
+import json from "@rollup/plugin-json";
 import terser from "@rollup/plugin-terser";
 
 const production = !process.env.ROLLUP_WATCH;
@@ -13,7 +14,8 @@ export default {
     sourcemap: !production,
   },
   plugins: [
-    typescript({ noEmit: false, outDir: "../custom_components/switch_manager/assets" }),
+    json(),
+    typescript({ noEmit: false }),
     resolve(),
     production && terser({ format: { comments: false } }),
   ],

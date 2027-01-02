@@ -4,5 +4,199 @@
       "title": "Switch/Blueprint mismatch for {name}",
       "description": "This issue can't be fixed by a flow. Click learn more to go directly to the edit page to fix"
     }
+  },
+  "services": {
+    "reload": {
+      "name": "Reload",
+      "description": "Reload blueprints and switches. This will also stop any running sequences"
+    },
+    "set_variables": {
+      "name": "Set Switch Variables",
+      "description": "Set switch variables dynamically",
+      "fields": {
+        "switch_id": {
+          "name": "Switch ID",
+          "description": "The id of the switch. It is the number at the end of the address of its edit page."
+        },
+        "variables": {
+          "name": "Variables",
+          "description": "YAML code of the variables"
+        }
+      }
+    }
+  },
+  "config_panel": {
+    "common": {
+      "actions": "Actions",
+      "cancel": "Cancel",
+      "close": "Close",
+      "confirm": "Confirm",
+      "delete": "Delete",
+      "disable": "Disable",
+      "disabled": "Disabled",
+      "enable": "Enable",
+      "enabled": "Enabled",
+      "help": "Help",
+      "loading": "Loading…",
+      "menu": "Menu",
+      "name": "Name",
+      "ok": "OK",
+      "save": "Save"
+    },
+    "list": {
+      "add": "Add Switch",
+      "duplicate": "Duplicate",
+      "duplicated": "Switch Duplicated",
+      "empty": "No Switches configured",
+      "image": "Image",
+      "no_matches": "No matches found",
+      "search": "Search switches",
+      "service": "Service",
+      "state": "State",
+      "type": "Type",
+      "switch_enabled": "Switch Enabled",
+      "switch_disabled": "Switch Disabled"
+    },
+    "bulk": {
+      "enabled": "Switches enabled: {count}",
+      "disabled": "Switches disabled: {count}",
+      "deleted": "Switches deleted: {count}",
+      "enabled_failed": "{failed} of {count} could not be enabled: {names}",
+      "disabled_failed": "{failed} of {count} could not be disabled: {names}",
+      "deleted_failed": "{failed} of {count} could not be deleted: {names}"
+    },
+    "delete": {
+      "title": "Delete switch?",
+      "title_many": "Delete {count} switches?",
+      "text": "{name} will be permanently deleted.",
+      "text_many": "These switches will be permanently deleted:"
+    },
+    "editor": {
+      "button_pressed": "Button Pressed",
+      "copy_from": "Copy From",
+      "debug": "Debug",
+      "debug_disabled": "Debug Disabled",
+      "debug_enabled": "Debug Enabled. View dev console",
+      "fix": "Fix",
+      "identifier": "Identifier",
+      "interval": "Interval (ms)",
+      "is_disabled": "Switch is disabled",
+      "mismatch_fixed": "Mismatch Fixed",
+      "mode": "Mode",
+      "new_switch": "New Switch",
+      "rename": "Rename",
+      "repeat_until": "Repeat until {action}",
+      "repeat_help": "Run the sequence again and again until the release event of this button arrives. The variable repeat_count (0, 1, 2, …) counts the runs.",
+      "rotate": "Rotate",
+      "saved": "Switch Saved",
+      "sequence": "Sequence",
+      "variables": "Variables",
+      "visual_editor": "Visual Editor",
+      "yaml_editor": "Yaml Editor"
+    },
+    "rename": {
+      "title": "Rename Switch"
+    },
+    "copy": {
+      "none": "No other switches with this blueprint found.",
+      "variables": "Copy variables"
+    },
+    "help": {
+      "text": "Configure what the buttons of your remotes and wall switches do. Each switch is based on a blueprint for its model, so all of its actions live in one place instead of in separate automations.",
+      "documentation": "Documentation",
+      "version": "Version {version}"
+    },
+    "blueprints": {
+      "title": "Select Blueprint",
+      "search": "Search",
+      "all": "All ({count})"
+    },
+    "identifier": {
+      "title": "Switch Identifier",
+      "required": "A switch needs an identifier before it can be saved. Press a button on the switch and pick it from the list below, or type the identifier yourself.",
+      "missing": "Enter an identifier or press a button on the switch and select it below.",
+      "device_hint": "The identifier is the Home Assistant device id of the remote; its event entities are used.",
+      "devices": "Devices",
+      "mqtt_topics": "MQTT Discovery:",
+      "mqtt_tool": "MQTT Tool",
+      "esphome_events": "ESPHome Events:",
+      "event_type": "Event Type:",
+      "event_tool": "Event Tool",
+      "listening": "Press a button on your switch to auto-discover its identifier..."
+    },
+    "zigbee2mqtt": {
+      "loading": "Looking for Zigbee2MQTT instances...",
+      "instance": "Zigbee2MQTT instance",
+      "all": "All ({count} found)",
+      "default": "Default ({topic})",
+      "custom": "Custom base topic...",
+      "custom_placeholder": "Base topic, e.g. zigbee2mqtt",
+      "none": "No Zigbee2MQTT instance detected on the broker (no retained message on {topic}). Listening on the blueprint default; pick the custom base topic if yours differs."
+    },
+    "error": {
+      "blueprint_not_loaded": "Blueprint {blueprint} is not loaded, check the logs",
+      "buttons_mismatch": "The buttons of this switch do not match blueprint {blueprint}",
+      "actions_mismatch": "The actions of this switch do not match blueprint {blueprint}"
+    },
+    "action": {
+      "both_hold": "both hold",
+      "both_init": "both init",
+      "both_press": "both press",
+      "brightness_step_down": "brightness step down",
+      "brightness_step_up": "brightness step up",
+      "color_temperature_step_down": "color temperature step down",
+      "color_temperature_step_up": "color temperature step up",
+      "double_press": "double press",
+      "either_hold": "either hold",
+      "fast": "fast",
+      "hold": "hold",
+      "hold_1s": "hold (1s)",
+      "hold_released": "hold (released)",
+      "hold_step_down": "hold (step down)",
+      "hold_step_up": "hold (step up)",
+      "hue_move": "hue move",
+      "hue_stop": "hue stop",
+      "init": "init",
+      "long": "long",
+      "long_press": "long press",
+      "motion": "motion",
+      "off": "off",
+      "on": "on",
+      "person": "person",
+      "press": "press",
+      "press_delayed": "press (delayed)",
+      "press_off": "press (off)",
+      "press_on": "press (on)",
+      "press_2x_hold_released": "press 2x (hold released)",
+      "press_3x_hold_released": "press 3x (hold released)",
+      "press_many_times": "press many times",
+      "release": "release",
+      "released": "released",
+      "repeat": "repeat",
+      "rotate": "rotate",
+      "rotate_stopped": "rotate (stopped)",
+      "rotate_anti_clockwise_start": "rotate anti-clockwise start",
+      "rotate_anti_clockwise_stop": "rotate anti-clockwise stop",
+      "rotate_clockwise_start": "rotate clockwise start",
+      "rotate_clockwise_stop": "rotate clockwise stop",
+      "rotate_left": "rotate left",
+      "rotate_left_pressed": "rotate left (pressed)",
+      "rotate_right": "rotate right",
+      "rotate_right_pressed": "rotate right (pressed)",
+      "saturation_move": "saturation move",
+      "shake": "shake",
+      "single_press": "single press",
+      "slow": "slow",
+      "start": "start",
+      "step": "step",
+      "step_down": "step down",
+      "step_up": "step up",
+      "swipe_left": "swipe left",
+      "swipe_right": "swipe right",
+      "toggle": "toggle",
+      "toggle_s1": "toggle s1",
+      "toggle_s2": "toggle s2"
+    },
+    "action_repeated": "{action} {times}x"
   }
 }

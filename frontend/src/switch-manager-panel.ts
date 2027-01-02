@@ -5,6 +5,7 @@ import type { HomeAssistant, Panel, Route } from "./types";
 
 import "./switch-manager-index";
 import "./switch-manager-switch-editor";
+import { setLocalize, t } from "./localize";
 
 // HA runtime components the panel + action editor depend on. loadHaComponents()
 // drives HA's config/automation route loader, which transitively registers the
@@ -21,7 +22,6 @@ const HA_COMPONENTS = [
   "ha-icon-button",
   "ha-menu-button",
   "ha-switch",
-  "ha-formfield",
   // Switch list. The same automation route brings these: ha-automation-picker
   // imports them statically.
   "hass-tabs-subpage-data-table",
@@ -58,7 +58,7 @@ export class SwitchManagerPanel extends LitElement {
 
   render() {
     if (!this._componentsLoaded) {
-      return html`<div class="loading">Loading…</div>`;
+      return html`<div class="loading">${t("common.loading")}</div>`;
     }
     if ("action" in this._params) {
       return html`
@@ -81,7 +81,23 @@ export class SwitchManagerPanel extends LitElement {
     `;
   }
 
+  protected willUpdate(changedProps: Map<string, unknown>) {
+    if (changedProps.has("hass")) setLocalize(this.hass.localize);
+  }
+
+  // Without its translations the panel still works, in English
+  private async _loadTranslations() {
+    try {
+      setLocalize(
+        await this.hass.loadBackendTranslation("config_panel", "switch_manager")
+      );
+    } catch (err) {
+      console.error("switch_manager: loading the translations failed", err);
+    }
+  }
+
   async firstUpdated() {
+    const translations = this._loadTranslations();
     this.hass.loadFragmentTranslation("config");
     this.hass.loadBackendTranslation("title");
     this.hass.loadBackendTranslation("device_automation");
@@ -99,6 +115,7 @@ export class SwitchManagerPanel extends LitElement {
       // Non-fatal: log and continue so the panel still renders.
       console.error("switch_manager: loadHaComponents failed", err);
     }
+    await translations;
     this._componentsLoaded = true;
   }
 
@@ -107,6 +124,9 @@ export class SwitchManagerPanel extends LitElement {
     const oldHass = changedProps.get("hass") as HomeAssistant | undefined;
     if (oldHass && oldHass.themes !== this.hass.themes) {
       this._applyTheme();
+    }
+    if (oldHass && oldHass.language !== this.hass.language) {
+      this._loadTranslations().then(() => this.requestUpdate());
     }
   }
 

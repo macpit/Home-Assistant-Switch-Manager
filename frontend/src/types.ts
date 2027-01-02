@@ -20,7 +20,10 @@ export interface HomeAssistant {
   selectedTheme?: { theme?: string; dark?: boolean };
   localize: (key: string, ...args: any[]) => string;
   loadFragmentTranslation: (fragment: string) => void;
-  loadBackendTranslation: (category: string) => void;
+  loadBackendTranslation: (
+    category: string,
+    integration?: string
+  ) => Promise<HomeAssistant["localize"]>;
   language: string;
 }
 
@@ -96,6 +99,9 @@ export interface SwitchConfig {
   buttons: SwitchConfigButton[];
   variables?: Record<string, unknown>;
   _error?: string;
+  // Translation key and values for the same error
+  _error_code?: string | null;
+  _error_values?: Record<string, string>;
 }
 
 export interface SwitchListItem {
@@ -107,7 +113,7 @@ export interface SwitchListItem {
   name: string;
   service: string;
   type: string;
-  // "Enabled" / "Disabled", what the state column sorts and groups on
+  // Enabled or disabled as text, what the state column sorts and groups on
   state: string;
   actions: string;
 }

@@ -3,6 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import type { HomeAssistant, Blueprint } from "../types";
 import { wsType, notifyDialogClosed } from "../helpers";
 import "../switch-manager-dialog";
+import { t } from "../localize";
 
 const INSTANCE_ALL = "__all__";
 const INSTANCE_CUSTOM = "__custom__";
@@ -151,13 +152,13 @@ export class SwitchManagerDialogIdentifierAutoDiscovery extends LitElement {
     return html`
       <switch-manager-dialog
         @closed=${this.closeDialog}
-        heading="Switch Identifier"
+        heading=${t("identifier.title")}
       >
         <div class="content">
           <input
             class="text-input"
             type="text"
-            placeholder="Identifier"
+            placeholder=${t("editor.identifier")}
             .value=${this._identifier}
             @input=${(e: InputEvent) => {
               this._identifier = (e.target as HTMLInputElement).value;
@@ -167,19 +168,16 @@ export class SwitchManagerDialogIdentifierAutoDiscovery extends LitElement {
           ${this._error ? html`<div class="error">${this._error}</div>` : ""}
           ${this._params.required && !this._identifier
             ? html`<div class="identifier-ref hint">
-                A switch needs an identifier before it can be saved. Press a
-                button on the switch and pick it from the list below, or type
-                the identifier yourself.
+                ${t("identifier.required")}
               </div>`
             : ""}
 
           ${this._params.blueprint?.event_type === "event_entity"
             ? html`<div class="identifier-ref">
-                Identifier is the Home Assistant <b>device id</b> of the remote;
-                its <code>event.*</code> entities are used.
+                ${t("identifier.device_hint")}
                 |
                 <a href="/config/devices/dashboard" target="_blank" rel="noreferrer"
-                  >Devices</a
+                  >${t("identifier.devices")}</a
                 >
               </div>`
             : this._params.blueprint?.mqtt_topic_format
@@ -187,24 +185,24 @@ export class SwitchManagerDialogIdentifierAutoDiscovery extends LitElement {
                   ? this._renderInstanceSelector()
                   : ""}
                 <div class="identifier-ref">
-                  MQTT Discovery Topic${this._discoveryTopics().length > 1 ? "s" : ""}:
+                  ${t("identifier.mqtt_topics")}
                   <b>${this._discoveryTopics().join(", ")}</b>
                   |
                   <a href="/config/mqtt" target="_blank" rel="noreferrer"
-                    >MQTT Tool</a
+                    >${t("identifier.mqtt_tool")}</a
                   >
                 </div>`
             : this._params.blueprint?.event_type
             ? html`<div class="identifier-ref">
                 ${this._params.blueprint.event_type === "esphome" &&
                 this._params.blueprint.esphome_events?.length
-                  ? html`ESPHome Events:
+                  ? html`${t("identifier.esphome_events")}
                       <b>${this._params.blueprint.esphome_events.join(", ")}</b>`
-                  : html`Event Type:
+                  : html`${t("identifier.event_type")}
                       <b>${this._params.blueprint.event_type}</b>`}
                 |
                 <a href="/developer-tools/event" target="_blank" rel="noreferrer"
-                  >Event Tool</a
+                  >${t("identifier.event_tool")}</a
                 >
               </div>`
             : ""}
@@ -212,10 +210,7 @@ export class SwitchManagerDialogIdentifierAutoDiscovery extends LitElement {
           ${this._listening
             ? html`
                 <div class="discovery">
-                  <p>
-                    Press a button on your switch to auto-discover its
-                    identifier...
-                  </p>
+                  <p>${t("identifier.listening")}</p>
                   <div class="spinner"></div>
                   ${this._discovered.length
                     ? html`
@@ -242,48 +237,46 @@ export class SwitchManagerDialogIdentifierAutoDiscovery extends LitElement {
               `
             : ""}
         </div>
-        <button slot="actions" @click=${this.closeDialog}>Cancel</button>
-        <button slot="actions" @click=${this._save}>Save</button>
+        <button slot="actions" @click=${this.closeDialog}>${t("common.cancel")}</button>
+        <button slot="actions" @click=${this._save}>${t("common.save")}</button>
       </switch-manager-dialog>
     `;
   }
 
   private _renderInstanceSelector() {
     if (this._instancesLoading) {
-      return html`<div class="identifier-ref">Looking for Zigbee2MQTT instances...</div>`;
+      return html`<div class="identifier-ref">${t("zigbee2mqtt.loading")}</div>`;
     }
     return html`
       <div class="instance-select">
         <label>
-          Zigbee2MQTT instance
+          ${t("zigbee2mqtt.instance")}
           <select .value=${this._instanceChoice} @change=${this._onInstanceChange}>
             ${this._instances.length
               ? html`<option value=${INSTANCE_ALL}>
-                    All (${this._instances.length} found)
+                    ${t("zigbee2mqtt.all", { count: this._instances.length })}
                   </option>
                   ${this._instances.map(
                     (i) => html`<option value=${i}>${i}</option>`
                   )}`
               : html`<option value=${INSTANCE_ALL}>
-                  Default (${Z2M_DEFAULT_BASE_TOPIC})
+                  ${t("zigbee2mqtt.default", { topic: Z2M_DEFAULT_BASE_TOPIC })}
                 </option>`}
-            <option value=${INSTANCE_CUSTOM}>Custom base topic...</option>
+            <option value=${INSTANCE_CUSTOM}>${t("zigbee2mqtt.custom")}</option>
           </select>
         </label>
         ${this._instanceChoice === INSTANCE_CUSTOM
           ? html`<input
               class="text-input"
               type="text"
-              placeholder="Base topic, e.g. zigbee2mqtt"
+              placeholder=${t("zigbee2mqtt.custom_placeholder")}
               .value=${this._customBaseTopic}
               @change=${this._onCustomBaseTopicChange}
             />`
           : ""}
         ${!this._instances.length
           ? html`<div class="identifier-ref hint">
-              No Zigbee2MQTT instance detected on the broker (no retained
-              <code>+/bridge/state</code>). Listening on the blueprint default;
-              pick "Custom base topic..." if yours differs.
+              ${t("zigbee2mqtt.none", { topic: "+/bridge/state" })}
             </div>`
           : ""}
       </div>
@@ -300,8 +293,7 @@ export class SwitchManagerDialogIdentifierAutoDiscovery extends LitElement {
     if (!identifier) {
       // Don't close silently with an empty identifier: the editor would only
       // re-open this dialog on the next save, which looks like a loop (#71).
-      this._error =
-        "Enter an identifier or press a button on the switch and select it below.";
+      this._error = t("identifier.missing");
       return;
     }
     this._params?.update?.({ identifier });

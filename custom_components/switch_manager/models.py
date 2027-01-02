@@ -798,7 +798,7 @@ class ManagedSwitchConfig:
         """Initialize ManagedSwitch."""
         self._hass = hass
         self._event_listeners = []
-        self._error = None
+        self._clearError()
         self.id = str( _id ) # Ensute id is a string for future proofing
         self.name = config.get('name')        
         self.identifier = config.get('identifier')
@@ -826,10 +826,10 @@ class ManagedSwitchConfig:
         self.blueprint = blueprint
         self.valid_blueprint = type(blueprint) is Blueprint
         self.is_mismatch = False
-        self._error = None
+        self._clearError()
 
         if not self.valid_blueprint:
-            self._setError(f"Blueprint {self.blueprint} for {self.name} not loaded, check logs")
+            self._setError(f"Blueprint {self.blueprint} for {self.name} not loaded, check logs", 'blueprint_not_loaded', blueprint=str(self.blueprint))
             return buttons_config
 
         if not buttons_config:
@@ -842,13 +842,13 @@ class ManagedSwitchConfig:
             return reconcile_buttons_with_blueprint( self.blueprint, buttons_config )
 
         if len(buttons_config) != len(self.blueprint.buttons):
-            self._setError(f"Blueprint {self.blueprint.id} mismatch for buttons on {self.name}")
+            self._setError(f"Blueprint {self.blueprint.id} mismatch for buttons on {self.name}", 'buttons_mismatch', blueprint=self.blueprint.id)
             self.is_mismatch = True
             return buttons_config
 
         for i in range(len(buttons_config)):
             if len(buttons_config[i].get('actions')) != len(self.blueprint.buttons[i].actions):
-                self._setError(f"Blueprint {self.blueprint.id} mismatch for actions on {self.name}")
+                self._setError(f"Blueprint {self.blueprint.id} mismatch for actions on {self.name}", 'actions_mismatch', blueprint=self.blueprint.id)
                 self.is_mismatch = True
                 return buttons_config
 
@@ -1006,10 +1006,17 @@ class ManagedSwitchConfig:
         self.notify('incoming', { 'data': data })
         return self.blueprint.check_conditions( data )
 
-    def _setError( self, error_message ):
+    def _clearError( self ):
+        self._error = None
+        self._error_code = None
+        self._error_values = {}
+
+    def _setError( self, error_message, code, **values ):
+        """Log the error and keep it for the panel, which translates it by its code."""
         self._error = error_message
-        if self._error:
-            LOGGER.error(self._error)
+        self._error_code = code
+        self._error_values = values
+        LOGGER.error(self._error)
 
     # home assistant json
     def as_dict(self):

@@ -4,5 +4,199 @@
       "title": "Schalter und Blueprint passen bei {name} nicht zusammen",
       "description": "Dieses Problem lässt sich nicht automatisch beheben. Klicke auf „Mehr erfahren“, um direkt zur Bearbeitungsseite zu gelangen und es dort zu beheben."
     }
+  },
+  "services": {
+    "reload": {
+      "name": "Neu laden",
+      "description": "Lädt Blueprints und Schalter neu. Laufende Sequenzen werden dabei gestoppt"
+    },
+    "set_variables": {
+      "name": "Schaltervariablen setzen",
+      "description": "Setzt Variablen eines Schalters dynamisch",
+      "fields": {
+        "switch_id": {
+          "name": "Schalter-ID",
+          "description": "Die ID des Schalters. Sie steht am Ende der Adresse seiner Bearbeitungsseite."
+        },
+        "variables": {
+          "name": "Variablen",
+          "description": "YAML-Code der Variablen"
+        }
+      }
+    }
+  },
+  "config_panel": {
+    "common": {
+      "actions": "Aktionen",
+      "cancel": "Abbrechen",
+      "close": "Schließen",
+      "confirm": "Bestätigen",
+      "delete": "Löschen",
+      "disable": "Deaktivieren",
+      "disabled": "Deaktiviert",
+      "enable": "Aktivieren",
+      "enabled": "Aktiviert",
+      "help": "Hilfe",
+      "loading": "Lädt…",
+      "menu": "Menü",
+      "name": "Name",
+      "ok": "OK",
+      "save": "Speichern"
+    },
+    "list": {
+      "add": "Schalter hinzufügen",
+      "duplicate": "Duplizieren",
+      "duplicated": "Schalter dupliziert",
+      "empty": "Keine Schalter eingerichtet",
+      "image": "Bild",
+      "no_matches": "Keine Treffer",
+      "search": "Schalter suchen",
+      "service": "Dienst",
+      "state": "Status",
+      "type": "Typ",
+      "switch_enabled": "Schalter aktiviert",
+      "switch_disabled": "Schalter deaktiviert"
+    },
+    "bulk": {
+      "enabled": "Aktivierte Schalter: {count}",
+      "disabled": "Deaktivierte Schalter: {count}",
+      "deleted": "Gelöschte Schalter: {count}",
+      "enabled_failed": "{failed} von {count} konnten nicht aktiviert werden: {names}",
+      "disabled_failed": "{failed} von {count} konnten nicht deaktiviert werden: {names}",
+      "deleted_failed": "{failed} von {count} konnten nicht gelöscht werden: {names}"
+    },
+    "delete": {
+      "title": "Schalter löschen?",
+      "title_many": "{count} Schalter löschen?",
+      "text": "{name} wird endgültig gelöscht.",
+      "text_many": "Diese Schalter werden endgültig gelöscht:"
+    },
+    "editor": {
+      "button_pressed": "Taste gedrückt",
+      "copy_from": "Kopieren von",
+      "debug": "Debug",
+      "debug_disabled": "Debug deaktiviert",
+      "debug_enabled": "Debug aktiviert. Siehe Entwicklerkonsole",
+      "fix": "Beheben",
+      "identifier": "Kennung",
+      "interval": "Intervall (ms)",
+      "is_disabled": "Schalter ist deaktiviert",
+      "mismatch_fixed": "Abweichung behoben",
+      "mode": "Modus",
+      "new_switch": "Neuer Schalter",
+      "rename": "Umbenennen",
+      "repeat_until": "Wiederholen bis: {action}",
+      "repeat_help": "Führt die Sequenz immer wieder aus, bis diese Taste losgelassen wird. Die Variable repeat_count (0, 1, 2, …) zählt die Durchläufe.",
+      "rotate": "Drehen",
+      "saved": "Schalter gespeichert",
+      "sequence": "Sequenz",
+      "variables": "Variablen",
+      "visual_editor": "Visueller Editor",
+      "yaml_editor": "YAML-Editor"
+    },
+    "rename": {
+      "title": "Schalter umbenennen"
+    },
+    "copy": {
+      "none": "Keine anderen Schalter mit diesem Blueprint gefunden.",
+      "variables": "Variablen kopieren"
+    },
+    "help": {
+      "text": "Lege fest, was die Tasten deiner Fernbedienungen und Wandschalter tun. Jeder Schalter beruht auf einem Blueprint für sein Modell. So liegen alle seine Aktionen an einem Ort statt in einzelnen Automationen.",
+      "documentation": "Dokumentation",
+      "version": "Version {version}"
+    },
+    "blueprints": {
+      "title": "Blueprint auswählen",
+      "search": "Suchen",
+      "all": "Alle ({count})"
+    },
+    "identifier": {
+      "title": "Kennung des Schalters",
+      "required": "Ein Schalter braucht eine Kennung, bevor er gespeichert werden kann. Drücke eine Taste am Schalter und wähle ihn unten in der Liste aus, oder gib die Kennung selbst ein.",
+      "missing": "Gib eine Kennung ein, oder drücke eine Taste am Schalter und wähle ihn unten aus.",
+      "device_hint": "Die Kennung ist die Geräte-ID der Fernbedienung in Home Assistant. Verwendet werden ihre Event-Entitäten.",
+      "devices": "Geräte",
+      "mqtt_topics": "MQTT-Suche:",
+      "mqtt_tool": "MQTT-Werkzeug",
+      "esphome_events": "ESPHome-Events:",
+      "event_type": "Event-Typ:",
+      "event_tool": "Event-Werkzeug",
+      "listening": "Drücke eine Taste am Schalter, um seine Kennung automatisch zu finden …"
+    },
+    "zigbee2mqtt": {
+      "loading": "Suche nach Zigbee2MQTT-Instanzen …",
+      "instance": "Zigbee2MQTT-Instanz",
+      "all": "Alle ({count} gefunden)",
+      "default": "Standard ({topic})",
+      "custom": "Eigenes Basis-Topic …",
+      "custom_placeholder": "Basis-Topic, z. B. zigbee2mqtt",
+      "none": "Auf dem Broker wurde keine Zigbee2MQTT-Instanz gefunden (keine gespeicherte Nachricht unter {topic}). Es gilt das Standard-Topic des Blueprints. Wähle das eigene Basis-Topic, falls deines abweicht."
+    },
+    "error": {
+      "blueprint_not_loaded": "Blueprint {blueprint} ist nicht geladen, siehe Protokoll",
+      "buttons_mismatch": "Die Tasten dieses Schalters passen nicht zum Blueprint {blueprint}",
+      "actions_mismatch": "Die Aktionen dieses Schalters passen nicht zum Blueprint {blueprint}"
+    },
+    "action": {
+      "both_hold": "Beide halten",
+      "both_init": "Beide Beginn",
+      "both_press": "Beide drücken",
+      "brightness_step_down": "Helligkeit Stufe runter",
+      "brightness_step_up": "Helligkeit Stufe hoch",
+      "color_temperature_step_down": "Farbtemperatur Stufe runter",
+      "color_temperature_step_up": "Farbtemperatur Stufe hoch",
+      "double_press": "Doppelt drücken",
+      "either_hold": "Eine von beiden halten",
+      "fast": "Schnell",
+      "hold": "Halten",
+      "hold_1s": "Halten (1 s)",
+      "hold_released": "Halten (losgelassen)",
+      "hold_step_down": "Halten (Stufe runter)",
+      "hold_step_up": "Halten (Stufe hoch)",
+      "hue_move": "Farbton ändern",
+      "hue_stop": "Farbton Stopp",
+      "init": "Beginn",
+      "long": "Lang",
+      "long_press": "Lang drücken",
+      "motion": "Bewegung",
+      "off": "Aus",
+      "on": "Ein",
+      "person": "Person",
+      "press": "Drücken",
+      "press_delayed": "Drücken (verzögert)",
+      "press_off": "Drücken (aus)",
+      "press_on": "Drücken (ein)",
+      "press_2x_hold_released": "2x Drücken (Halten losgelassen)",
+      "press_3x_hold_released": "3x Drücken (Halten losgelassen)",
+      "press_many_times": "Mehrfach drücken",
+      "release": "Loslassen",
+      "released": "Losgelassen",
+      "repeat": "Wiederholen",
+      "rotate": "Drehen",
+      "rotate_stopped": "Drehen (gestoppt)",
+      "rotate_anti_clockwise_start": "Drehen gegen Uhrzeigersinn Start",
+      "rotate_anti_clockwise_stop": "Drehen gegen Uhrzeigersinn Stopp",
+      "rotate_clockwise_start": "Drehen im Uhrzeigersinn Start",
+      "rotate_clockwise_stop": "Drehen im Uhrzeigersinn Stopp",
+      "rotate_left": "Links drehen",
+      "rotate_left_pressed": "Links drehen (gedrückt)",
+      "rotate_right": "Rechts drehen",
+      "rotate_right_pressed": "Rechts drehen (gedrückt)",
+      "saturation_move": "Sättigung ändern",
+      "shake": "Schütteln",
+      "single_press": "Einmal drücken",
+      "slow": "Langsam",
+      "start": "Start",
+      "step": "Stufe",
+      "step_down": "Stufe runter",
+      "step_up": "Stufe hoch",
+      "swipe_left": "Nach links wischen",
+      "swipe_right": "Nach rechts wischen",
+      "toggle": "Umschalten",
+      "toggle_s1": "S1 umschalten",
+      "toggle_s2": "S2 umschalten"
+    },
+    "action_repeated": "{times}x {action}"
   }
 }

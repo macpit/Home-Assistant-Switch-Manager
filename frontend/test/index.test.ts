@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "lit";
 import { byId, config, settle } from "./fixtures";
+import { setLocalize } from "../src/localize";
 import "../src/switch-manager-index";
 
 // The table is Home Assistant's, so it is replaced by a stub that has HA's
@@ -91,7 +92,10 @@ beforeEach(() => {
   });
 });
 
-afterEach(() => el?.remove());
+afterEach(() => {
+  el?.remove();
+  setLocalize(undefined);
+});
 
 describe("without Home Assistant's table", () => {
   it("still lists every switch, sorted by name", async () => {
@@ -127,6 +131,21 @@ describe("with Home Assistant's table", () => {
     el.narrow = true;
     await settle(el);
     expect(table().columns).toBe(before);
+  });
+
+  it("rebuilds the texts when the translations change", async () => {
+    const german: Record<string, string> = {
+      "component.switch_manager.config_panel.common.disabled": "Deaktiviert",
+      "component.switch_manager.config_panel.list.type": "Typ",
+    };
+    const localize = (key: string) => german[key] ?? "";
+    setLocalize(localize);
+    el.hass = { callWS, localize };
+    await settle(el);
+    expect(table().columns.type.title).toBe("Typ");
+    expect(table().data.find((r: any) => r.switch_id === "2").state).toBe(
+      "Deaktiviert"
+    );
   });
 
   it("opens a switch on row click", () => {
@@ -196,7 +215,7 @@ describe("with Home Assistant's table", () => {
       await select("1", "2", "3");
       await bulk("disable");
       expect(calls("config/enabled").map((c) => c.config_id)).toEqual(["1", "3"]);
-      expect(toasts).toEqual(["2 switches disabled"]);
+      expect(toasts).toEqual(["Switches disabled: 2"]);
     });
 
     it("clears the selection and reloads", async () => {
@@ -215,7 +234,7 @@ describe("with Home Assistant's table", () => {
       await bulk("disable");
       expect(configs["3"].enabled).toBe(false);
       expect(toasts).toEqual([
-        "1 of 2 switches could not be disabled: Kitchen",
+        "1 of 2 could not be disabled: Kitchen",
       ]);
     });
 
@@ -237,7 +256,7 @@ describe("with Home Assistant's table", () => {
       dialogs[0].dialogParams.confirm();
       await settle(el);
       expect(Object.keys(configs)).toEqual(["3"]);
-      expect(toasts).toEqual(["2 switches deleted"]);
+      expect(toasts).toEqual(["Switches deleted: 2"]);
     });
 
     it("does nothing without a selection", async () => {

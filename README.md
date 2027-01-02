@@ -384,6 +384,7 @@ To unify switches added to Switch Manager, it makes sense to conform to a naming
 * Do **NOT** use **short** or **short release** as this is generally a generic **init** or **press**
 * In the case where a switch allows multiple buttons to be pushed then you can prefix each action with **both** so a dual button press would be **both press** and **both press 2x** etc. This makes it clear to a user that the button they have selected is actually for multiple buttons. See [Xiaomi Double Key](https://github.com/macpit/Home-Assistant-Switch-Manager/blob/master/custom_components/switch_manager/blueprints/zigbee2mqtt-xiaomi-double-key-wxkg07lm.yaml) for an example
 
+The panel translates these names for display only. Events, templates and `released_by` always use the name as written in the blueprint, which the panel shows when you point at an action.
 
 #### Order convention
 
@@ -566,6 +567,10 @@ buttons:
             value: long
 ```
 
+
+## Translations
+
+The panel follows the language of your Home Assistant profile. Its texts are in `custom_components/switch_manager/translations/<language>.json`. To add a language, copy `en.json`, name it after the language code Home Assistant uses and translate the values. Keep the keys and the `{placeholders}`. Anything you leave out is shown in English, and the panel does not have to be rebuilt.
 
 ## Troubleshoot
 

@@ -2,6 +2,7 @@
 // unit tested on its own. Rows must stay plain, cloneable data: ha-data-table
 // hands them to a worker for filtering and sorting.
 import type { SwitchConfig, SwitchListItem } from "./types";
+import { switchError, t } from "./localize";
 
 export type SortDirection = "asc" | "desc";
 
@@ -29,12 +30,12 @@ export function toListItems(
       switch: sw,
       blueprint_id: bp.id,
       switch_id: id,
-      error: sw._error,
+      error: switchError(sw),
       enabled: sw.enabled,
       name: sw.name,
       service: bp.service || "",
       type: bp.name || "",
-      state: sw.enabled ? "Enabled" : "Disabled",
+      state: sw.enabled ? t("common.enabled") : t("common.disabled"),
       actions: id,
     };
   });
@@ -89,15 +90,14 @@ export async function runForEach<T>(
 }
 
 export function bulkResult(
-  verb: string,
-  total: number,
+  result: "enabled" | "disabled" | "deleted",
+  count: number,
   failed: SwitchListItem[]
 ): string {
-  const count = (n: number) => `${n} ${n === 1 ? "switch" : "switches"}`;
-  if (!failed.length) {
-    return `${count(total)} ${verb}`;
-  }
-  return `${failed.length} of ${count(total)} could not be ${verb}: ${failed
-    .map((item) => item.name)
-    .join(", ")}`;
+  if (!failed.length) return t(`bulk.${result}`, { count });
+  return t(`bulk.${result}_failed`, {
+    failed: failed.length,
+    count,
+    names: failed.map((item) => item.name).join(", "),
+  });
 }

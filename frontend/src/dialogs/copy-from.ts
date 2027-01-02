@@ -3,6 +3,7 @@ import { customElement, state } from "lit/decorators.js";
 import type { HomeAssistant, SwitchConfig, CopyFromResponse } from "../types";
 import { wsType, notifyDialogClosed } from "../helpers";
 import "../switch-manager-dialog";
+import { t } from "../localize";
 
 @customElement("switch-manager-dialog-copy-from")
 export class SwitchManagerDialogCopyFrom extends LitElement {
@@ -40,10 +41,10 @@ export class SwitchManagerDialogCopyFrom extends LitElement {
   render() {
     if (!this._params) return html``;
     return html`
-      <switch-manager-dialog @closed=${this.closeDialog} heading="Copy From">
+      <switch-manager-dialog @closed=${this.closeDialog} heading=${t("editor.copy_from")}>
         <div class="content">
           ${this._switches.length === 0
-            ? html`<p>No other switches with this blueprint found.</p>`
+            ? html`<p>${t("copy.none")}</p>`
             : html`
                 <label class="checkbox">
                   <input
@@ -52,7 +53,7 @@ export class SwitchManagerDialogCopyFrom extends LitElement {
                     @change=${(e: Event) =>
                       (this._copyVariables = (e.target as HTMLInputElement).checked)}
                   />
-                  Copy variables
+                  ${t("copy.variables")}
                 </label>
                 <div class="switch-list">
                   ${this._switches.map(
@@ -68,7 +69,7 @@ export class SwitchManagerDialogCopyFrom extends LitElement {
                 </div>
               `}
         </div>
-        <button slot="actions" @click=${this.closeDialog}>Cancel</button>
+        <button slot="actions" @click=${this.closeDialog}>${t("common.cancel")}</button>
       </switch-manager-dialog>
     `;
   }
